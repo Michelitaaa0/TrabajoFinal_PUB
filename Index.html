@@ -90,14 +90,18 @@
                 </div>
 
                 <!-- La caja en 3D, en el centro. Al abrirse, las cartas salen de dentro -->
-                <div class="inicio-modelo relative h-[40svh] w-full max-w-6xl md:h-[50svh]">
+                <div class="inicio-modelo relative h-[52svh] w-full md:h-[62svh]">
                     <model-viewer id="visor-caja"
                         src="models/caja.glb"
                         alt="Caja de la baraja Pub Crawl in a Pocket en 3D"
                         animation-name="abrir"
                         animation-crossfade-duration="0"
-                        camera-orbit="-20deg 60deg 105%"
+                        camera-orbit="-20deg 60deg 80%"
                         max-camera-orbit="Infinity 180deg 300%"
+                        camera-controls
+                        disable-zoom
+                        disable-pan
+                        touch-action="pan-y"
                         interaction-prompt="none"
                         shadow-intensity="1"
                         exposure="1.05">
