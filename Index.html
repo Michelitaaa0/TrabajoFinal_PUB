@@ -75,13 +75,84 @@
     </header>
 
     <main>
-        <section id="inicio" class="min-h-svh">
-           
+        <!-- ================= 1 · INICIO · LA CAJA  ================= -->
+        <section id="inicio" class="inicio" aria-labelledby="inicio-titulo">
+            <div class="inicio-escena flex min-h-svh flex-col items-center justify-center overflow-clip px-5 pt-20 pb-8 text-center md:px-10">
+
+                <!-- Dorsos y dados que flotan (decoración, CSS @keyframes) -->
+                <div class="decoracion" aria-hidden="true">
+                    <span class="dorso-flotante" style="--x: 6%;  --y: 18%; --r: -14deg; --d: 0s"></span>
+                    <span class="dorso-flotante" style="--x: 86%; --y: 14%; --r: 12deg;  --d: -1.2s"></span>
+                    <span class="dorso-flotante" style="--x: 10%; --y: 72%; --r: 9deg;   --d: -2.1s"></span>
+                    <span class="dorso-flotante" style="--x: 84%; --y: 70%; --r: -8deg;  --d: -0.6s"></span>
+                    <span class="dado" style="--x: 22%; --y: 10%; --d: 0s"></span>
+                    <span class="dado" style="--x: 74%; --y: 84%; --d: -1.5s"></span>
+                </div>
+
+                <!-- La caja en 3D, en el centro. Al abrirse, las cartas salen de dentro -->
+                <div class="inicio-modelo relative h-[40svh] w-full max-w-6xl md:h-[50svh]">
+                    <model-viewer id="visor-caja"
+                        src="models/caja.glb"
+                        alt="Caja de la baraja Pub Crawl in a Pocket en 3D"
+                        animation-name="abrir"
+                        animation-crossfade-duration="0"
+                        camera-orbit="-20deg 60deg 105%"
+                        max-camera-orbit="Infinity 180deg 300%"
+                        interaction-prompt="none"
+                        shadow-intensity="1"
+                        exposure="1.05">
+                        <div slot="progress-bar" class="carga">
+                            <p class="font-mano italic text-2xl text-tiza">Abriendo la caja…</p>
+                            <span class="carga-linea"><span class="carga-barra"></span></span>
+                        </div>
+                    </model-viewer>
+
+                    <!-- Las cartas que salen de la caja (decoración: solo con animaciones) -->
+                    <div class="cartas-salen" aria-hidden="true">
+                        <div class="carta carta--foto carta-sale">
+                            <img src="img/cartas/a-picas.webp" alt="" width="489" height="733" loading="lazy">
+                        </div>
+                        <div class="carta carta--foto carta-sale">
+                            <img src="img/cartas/7-diamantes.webp" alt="" width="489" height="733" loading="lazy">
+                        </div>
+                        <div class="carta carta--foto carta-sale">
+                            <img src="img/cartas/joker.webp" alt="" width="489" height="733" loading="lazy">
+                        </div>
+                        <div class="carta carta--foto carta-sale">
+                            <img src="img/cartas/q-treboles.webp" alt="" width="489" height="733" loading="lazy">
+                        </div>
+                        <div class="carta carta--foto carta-sale">
+                            <img src="img/cartas/k.webp" alt="" width="489" height="733" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Los textos, debajo de la caja: primero la portada, luego el mazo (en el mismo sitio) -->
+                <div class="inicio-textos relative z-10 mt-4 w-full max-w-2xl">
+                    <div class="inicio-texto">
+                        <p class="inicio-antetitulo text-xs uppercase tracking-[0.3em] text-laton">Una baraja ilustrada · 13 pubs de Londres</p>
+                        <h1 id="inicio-titulo" class="mt-3 font-display text-4xl uppercase leading-[0.95] tracking-[0.12em] sm:text-5xl lg:text-6xl">
+                            <span class="linea"><span class="linea-texto">Pub Crawl</span></span>
+                            <span class="linea"><span class="linea-texto font-caligrafia text-[1.25em] normal-case tracking-normal text-tiza">in a Pocket</span></span>
+                        </h1>
+                        <p class="inicio-subtitulo mt-3 font-display text-xl italic text-crema/85 md:text-2xl">Una noche por Londres, contada con el scroll</p>
+                        <button id="campanilla" class="boton boton--laton mt-5" type="button">
+                            <svg class="campanilla-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1.5 1.5 0 0 1 1.5 1.5v.6A6 6 0 0 1 18 11v4l2 2v1H4v-1l2-2v-4a6 6 0 0 1 4.5-5.9v-.6A1.5 1.5 0 0 1 12 3Zm-2 16h4a2 2 0 0 1-4 0Z"/></svg>
+                            Ring for drinks
+                        </button>
+                        <p class="mt-4 font-mano italic text-xl text-tiza">pulsa la campanilla y empieza la noche ↓</p>
+                    </div>
+
+                    <div class="inicio-mazo">
+                        <h2 class="font-display text-4xl leading-tight md:text-6xl">13 pubs, 13 cartas.</h2>
+                        <p class="mx-auto mt-3 max-w-md text-crema/85">Cada carta es la fachada de un pub dibujada a mano. Levanta la primera y empieza la ruta.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
-        
+        <!-- ================= FIN 1 · INICIO (Diego) ================= -->
 
-       
         <!-- ================= 2 · LA NOCHE · 13 PUBS (rama seccion-noche · Michela) ================= -->
         <section id="noche" class="noche relative" aria-labelledby="noche-titulo">
 
