@@ -3,7 +3,6 @@
    - Pin + scrub: el cielo se queda fijo y pasa del atardecer a la medianoche
    - toggleActions: cada carta entra girando al llegar a su pub
    - La hora, el contador de pintas (de 1 a 13) y la ruta con la parada actual
-   - "Su historia": cada pub abre una ventana (<dialog>) con su historia
    ========================================================= */
 
 const paradas = gsap.utils.toArray(".parada");
@@ -13,6 +12,24 @@ const marcadorHora = document.querySelector(".marcador-hora");
 /* ---------- 1 · LA HORA Y LAS PINTAS ----------
    Va también sin animaciones: es información, no decoración. */
 const rutaParadas = document.querySelectorAll(".ruta-parada");
+const rutaActual = document.querySelector(".ruta-actual");
+
+/* La ruta se abre y se cierra con su botón */
+const rutaBoton = document.querySelector(".ruta-boton");
+const rutaLista = document.querySelector("#ruta-lista");
+
+rutaBoton.addEventListener("click", function () {
+    const abierta = rutaBoton.getAttribute("aria-expanded") === "true";
+    rutaBoton.setAttribute("aria-expanded", abierta ? "false" : "true");
+    rutaLista.hidden = abierta;
+});
+// Al pulsar una parada de la lista, la ruta se cierra
+rutaLista.querySelectorAll("a").forEach(function (enlace) {
+    enlace.addEventListener("click", function () {
+        rutaBoton.setAttribute("aria-expanded", "false");
+        rutaLista.hidden = true;
+    });
+});
 
 function marcarParada(numero) {
     pintas.forEach(function (pinta, i) {
@@ -23,7 +40,10 @@ function marcarParada(numero) {
         item.classList.toggle("hecha", i < numero - 1);
         item.classList.toggle("actual", i === numero - 1);
         const enlace = item.querySelector("a");
-        if (i === numero - 1) enlace.setAttribute("aria-current", "step");
+        if (i === numero - 1) {
+            enlace.setAttribute("aria-current", "step");
+            rutaActual.textContent = item.querySelector(".ruta-nombre").textContent; // cerrada, enseña dónde estás
+        }
         else enlace.removeAttribute("aria-current");
     });
     marcadorHora.textContent = numero > 0 ? paradas[numero - 1].dataset.hora : "18:30";
@@ -38,42 +58,8 @@ paradas.forEach(function (parada, i) {
     });
 });
 
-/* ---------- 2 · LA HISTORIA DE CADA PUB (JS nativo + <dialog>) ----------
-   Cada parada guarda su historia en un <template>. Al pulsar "Su historia",
-   la copiamos dentro del <dialog> y lo abrimos. Escape lo cierra solo. */
-const historia = document.querySelector("#historia");
-const historiaCuerpo = historia.querySelector(".historia-cuerpo");
-let botonQueAbrio = null;
-
-document.querySelectorAll(".abrir-historia").forEach(function (boton) {
-    boton.addEventListener("click", function () {
-        const plantilla = boton.parentElement.querySelector(".historia-contenido");
-        historiaCuerpo.replaceChildren(plantilla.content.cloneNode(true));
-
-        // El título de la ventana, para los lectores de pantalla
-        historiaCuerpo.querySelector(".historia-titulo").id = "historia-titulo";
-        historia.setAttribute("aria-labelledby", "historia-titulo");
-
-        botonQueAbrio = boton;
-        historia.showModal();
-        if (lenis) lenis.stop(); // la página de detrás no se mueve
-    });
-});
-
-historia.querySelector(".historia-cerrar").addEventListener("click", function () {
-    historia.close();
-});
-// Clic fuera de la ventana (en el fondo oscuro): también cierra
-historia.addEventListener("click", function (e) {
-    if (e.target === historia) historia.close();
-});
-historia.addEventListener("close", function () {
-    if (lenis) lenis.start();
-    if (botonQueAbrio) botonQueAbrio.focus(); // volvemos al botón que la abrió
-});
-
 if (!movimientoReducido) {
-    /* ---------- 3 · EL CIELO (pin + scrub) ---------- */
+    /* ---------- 2 · EL CIELO (pin + scrub) ---------- */
     const cielo = gsap.timeline({
         scrollTrigger: {
             trigger: "#noche",
@@ -90,6 +76,9 @@ if (!movimientoReducido) {
         .to(".cielo-anochecer", { opacity: 1, duration: 0.4 }, 0.1)
         .to(".cielo-medianoche", { opacity: 1, duration: 0.45 }, 0.5)
         .to(".cielo-estrellas", { opacity: 1, duration: 0.3 }, 0.55)
+        // Londres pasa de tinta a tiza para que se vea sobre el cielo oscuro
+        .to(".ciudad-noche", { opacity: 1, duration: 0.35 }, 0.45)
+        .to(".ciudad-tinta", { opacity: 0, duration: 0.35 }, 0.45)
         .fromTo(".cielo-luna", { opacity: 0, yPercent: 60 }, { opacity: 1, yPercent: 0, duration: 0.4 }, 0.55)
         .to({}, { duration: 0.05 }); // un respiro al final
 
@@ -100,12 +89,12 @@ if (!movimientoReducido) {
         scrollTrigger: { trigger: "#noche", start: "top top", end: "bottom bottom", scrub: true }
     });
 
-    /* ---------- 4 · CADA CARTA ENTRA AL LLEGAR A SU PUB (toggleActions) ---------- */
+    /* ---------- 3 · CADA CARTA ENTRA AL LLEGAR A SU PUB (toggleActions) ---------- */
     paradas.forEach(function (parada, i) {
         const carta = parada.querySelector(".carta-volteable");
         const giro = parada.querySelector(".carta-giro");
         const texto = parada.querySelector(".parada-texto");
-        const lado = i % 2 ? 1 : -1; // una entra por la izquierda, la siguiente por la derecha
+        const lado = i % 2 ? 1 : -1; // una carta a la izquierda y la siguiente a la derecha: entra por su lado
 
         gsap.timeline({
             scrollTrigger: {
@@ -123,3 +112,15 @@ if (!movimientoReducido) {
             .from(texto, { y: 40, autoAlpha: 0, duration: 0.7, ease: "power3.out" }, "-=0.5");
     });
 }
+
+/* ---------- LAS POSTALES: darles la vuelta ----------
+   Con el botón o pulsando la postal. aria-pressed dice si está girada. */
+document.querySelectorAll(".postal").forEach(function (postal) {
+    const boton = postal.querySelector(".postal-voltear");
+    function voltear() {
+        const volteada = postal.classList.toggle("volteada");
+        boton.setAttribute("aria-pressed", volteada ? "true" : "false");
+    }
+    boton.addEventListener("click", voltear);
+    postal.querySelector(".postal-giro").addEventListener("click", voltear);
+});
