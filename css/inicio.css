@@ -1,1 +1,161 @@
-/* inicio.css · Diego: este archivo lo rellenas tu */
+/* =========================================================
+   inicio.css · 1 · LA CAJA · rama seccion-inicio · Diego
+   Va en la capa "components" (el orden de capas está en styles.css).
+   ========================================================= */
+
+@layer components {
+    /* =====================================================
+       1 · INICIO · LA CAJA  (rama seccion-inicio · Diego)
+       ===================================================== */
+    .inicio {
+        background:
+            var(--grano),
+            radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--color-vino) 80%, var(--color-laton)) 0%, var(--color-vino) 55%, color-mix(in srgb, var(--color-vino) 60%, black) 100%);
+    }
+    /* Con animaciones: la sección mide 3 pantallas y la escena se queda pegada
+       arriba (sticky) mientras la caja se abre. Ver el comentario en inicio.js. */
+    .inicio-escena { position: relative; } /* sin la clase relative de Tailwind: ganaría a sticky */
+    .anim .inicio { height: 300svh; }
+    .anim .inicio-escena {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+    }
+
+    /* Líneas del título: suben "desde dentro" */
+    .linea {
+        display: block;
+        overflow: clip;
+        padding-bottom: 0.08em;
+    }
+    .linea-texto { display: block; }
+
+    .campanilla-icono {
+        width: 1.1rem;
+        height: 1.1rem;
+        fill: currentColor;
+        transform-origin: 50% 10%;
+    }
+    #campanilla.sonando .campanilla-icono { animation: tilin 0.5s ease-in-out 3; }
+
+    @keyframes tilin {
+        25% { rotate: 18deg; }
+        75% { rotate: -18deg; }
+    }
+
+    /* Dorsos y dados que flotan */
+    .decoracion {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+    .dorso-flotante,
+    .dado {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        animation: flotar 5s ease-in-out var(--d) infinite alternate;
+    }
+    .dorso-flotante {
+        width: clamp(3.2rem, 7vw, 5.5rem);
+        aspect-ratio: 2 / 3;
+        border-radius: 0.4rem;
+        border: 0.25rem solid #fff;
+        background: #fff url(../img/dorso.webp) center / cover;
+        box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.4);
+        rotate: var(--r);
+        opacity: 0.85;
+    }
+    .dado {
+        width: 1.6rem;
+        aspect-ratio: 1;
+        border-radius: 0.3rem;
+        background:
+            radial-gradient(circle, var(--color-vino) 0 2.5px, transparent 3px) 25% 25% / 50% 50%,
+            var(--color-papel);
+        box-shadow: 0 0.6rem 1rem rgb(0 0 0 / 0.35);
+        animation-name: rodar;
+        animation-duration: 7s;
+    }
+
+    /* En móvil, la decoración más discreta para que no tape el título */
+    @media (max-width: 47.99rem) {
+        .decoracion { opacity: 0.35; }
+    }
+
+    @keyframes flotar {
+        from { translate: 0 -10px; }
+        to   { translate: 0 12px; }
+    }
+    @keyframes rodar {
+        from { translate: 0 -8px; rotate: 0deg; }
+        to   { translate: 0 10px; rotate: 200deg; }
+    }
+
+    /* La caja en 3D */
+    .inicio-modelo model-viewer {
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        --poster-color: transparent;
+    }
+
+    /* Pantalla de carga propia */
+    .carga {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 0.8rem;
+        transition: opacity 0.6s;
+    }
+    .carga.oculta {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .carga-linea {
+        display: block;
+        width: 10rem;
+        height: 2px;
+        background: color-mix(in srgb, var(--color-crema) 20%, transparent);
+    }
+    .carga-barra {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: var(--color-tiza);
+        transition: width 0.2s;
+    }
+
+    /* Las cartas que salen de la caja: encima del modelo, en el centro.
+       Solo con animaciones (sin ellas no aportan nada y taparían la caja). */
+    .cartas-salen { display: none; }
+    .anim .cartas-salen {
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+    .carta-sale {
+        --ancho-carta: clamp(4.5rem, 11vw, 7.5rem);
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        visibility: hidden; /* GSAP las enseña al abrir la caja */
+        padding: 0.4rem;
+        border-radius: 0.5rem;
+    }
+
+    /* Los dos textos (portada y mazo) en el mismo sitio, uno encima del otro.
+       Sin animaciones, uno debajo del otro y los dos visibles. */
+    .anim .inicio-textos { display: grid; }
+    .anim .inicio-textos > * { grid-area: 1 / 1; }
+    .anim .inicio-mazo {
+        align-self: center;
+        opacity: 0;
+        visibility: hidden;
+    }
+    html:not(.anim) .inicio-mazo { margin-top: 3rem; }
+}
