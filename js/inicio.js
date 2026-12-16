@@ -72,7 +72,7 @@ if (!movimientoReducido) {
     /* ---------- 5 · LA CAJA SE ABRE (sticky + scrub) ----------
        GSAP no sabe mover la cámara de model-viewer ni su animación,
        pero sí sabe animar números: animamos este objeto y se los pasamos. */
-    const caja = { abrir: 0, giro: -20, altura: 60, distancia: 80, centro: 0 }; // igual que camera-orbit en el HTML
+    const caja = { abrir: 0, giro: -20, altura: 60, distancia: 136, centro: 0 }; // igual que camera-orbit en el HTML
 
     function moverCaja() {
         // hasta que no carga el modelo, no movemos nada
@@ -137,7 +137,7 @@ if (!movimientoReducido) {
 
     // en móvil la cámara se aleja más para que se vea la tapa abierta
     const alejarCamara = function () {
-        return window.innerWidth < 768 ? 175 : 82;
+        return window.innerWidth < 768 ? 256 : 140;
     };
 
     abrirCaja

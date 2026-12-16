@@ -101,9 +101,13 @@
     }
 
     /* La caja en 3D */
+    /* El visor es más grande que su hueco: al girar la caja no se corta por los bordes */
     .inicio-modelo model-viewer {
-        width: 100%;
-        height: 100%;
+        position: absolute;
+        inset: -35% -6%;
+        width: auto;
+        height: auto;
+        outline: none; /* sin el recuadro azul al pulsar */
         background: transparent;
         --poster-color: transparent;
     }
