@@ -72,12 +72,14 @@ if (!movimientoReducido) {
     /* ---------- 5 · LA CAJA SE ABRE (sticky + scrub) ----------
        GSAP no sabe mover la cámara de model-viewer ni su animación,
        pero sí sabe animar números: animamos este objeto y se los pasamos. */
-    const caja = { abrir: 0, giro: -20, altura: 60, distancia: 80 }; // igual que camera-orbit en el HTML
+    const caja = { abrir: 0, giro: -20, altura: 60, distancia: 80, centro: 0 }; // igual que camera-orbit en el HTML
 
     function moverCaja() {
         // hasta que no carga el modelo, no movemos nada
         if (!visorCaja.loaded) return;
         visorCaja.cameraOrbit = caja.giro + "deg " + caja.altura + "deg " + caja.distancia + "%";
+        // al abrirse, la tapa se va a la izquierda: la cámara mira entre la tapa y la caja
+        visorCaja.cameraTarget = caja.centro + "m auto auto";
         // La animación "abrir" del .glb: 0 = cerrada, 1 = abierta.
         // (entre 0.001 y 0.999: justo en el final, model-viewer vuelve al principio)
         visorCaja.currentTime = gsap.utils.clamp(0.001, 0.999, caja.abrir) * (visorCaja.duration || 1);
@@ -92,6 +94,19 @@ if (!movimientoReducido) {
                 moverCaja();
             }, 120);
         }, 0);
+    });
+
+    // las cartas siguen al centro de la caja (el punto invisible del HTML)
+    const puntoCaja = visorCaja.querySelector(".punto-caja");
+    const modelo = document.querySelector(".inicio-modelo");
+    visorCaja.addEventListener("camera-change", function () {
+        const p = puntoCaja.getBoundingClientRect();
+        const m = modelo.getBoundingClientRect();
+        // sin salirse de la pantalla en móvil
+        const carta = document.querySelector(".carta-sale");
+        const limite = Math.max(0, m.width / 2 - 2 * hueco() - carta.offsetWidth * 0.7);
+        const x = p.left - (m.left + m.width / 2);
+        gsap.set(".cartas-salen", { x: gsap.utils.clamp(-limite, limite, x) });
     });
 
     // OJO: aquí NO usamos pin. Para fijar, GSAP mete la sección en otro <div>
@@ -122,14 +137,14 @@ if (!movimientoReducido) {
 
     // en móvil la cámara se aleja más para que se vea la tapa abierta
     const alejarCamara = function () {
-        return window.innerWidth < 768 ? 125 : 82;
+        return window.innerWidth < 768 ? 175 : 82;
     };
 
     abrirCaja
         // 1. Se va el título y la tapa se abre (la cámara mira un poco más desde arriba)
         .to(".inicio-texto", { autoAlpha: 0, y: 30, duration: 0.2 }, 0)
         .to(".decoracion", { autoAlpha: 0.3, duration: 0.3 }, 0)
-        .to(caja, { abrir: 1, giro: 0, altura: 42, distancia: alejarCamara, ease: "none", duration: 0.5, onUpdate: moverCaja }, 0)
+        .to(caja, { abrir: 1, giro: 0, altura: 42, distancia: alejarCamara, centro: -0.125, ease: "none", duration: 0.5, onUpdate: moverCaja }, 0)
         // 2. Las cartas salen de dentro, una detrás de otra...
         .fromTo(cartasSalen,
             { y: 30, scale: 0.4, autoAlpha: 0 },

@@ -65,14 +65,23 @@
         rotate: var(--r);
         opacity: 0.85;
     }
+    /* El dado: cara del 5, con un poco de volumen (luz arriba a la izquierda) */
     .dado {
-        width: 1.6rem;
+        --punto: radial-gradient(circle, var(--color-vino) 0 45%, transparent 52%);
+        width: 1.9rem;
         aspect-ratio: 1;
-        border-radius: 0.3rem;
+        border-radius: 0.4rem;
         background:
-            radial-gradient(circle, var(--color-vino) 0 2.5px, transparent 3px) 25% 25% / 50% 50%,
-            var(--color-papel);
-        box-shadow: 0 0.6rem 1rem rgb(0 0 0 / 0.35);
+            var(--punto) 50% 50% / 26% 26% no-repeat,
+            var(--punto) 18% 18% / 26% 26% no-repeat,
+            var(--punto) 82% 18% / 26% 26% no-repeat,
+            var(--punto) 18% 82% / 26% 26% no-repeat,
+            var(--punto) 82% 82% / 26% 26% no-repeat,
+            linear-gradient(145deg, #fffaf0, #e3d5bb);
+        box-shadow:
+            inset -0.15rem -0.2rem 0.3rem rgb(0 0 0 / 0.22),
+            inset 0.1rem 0.1rem 0.2rem rgb(255 255 255 / 0.7),
+            0 0.6rem 1rem rgb(0 0 0 / 0.35);
         animation-name: rodar;
         animation-duration: 7s;
     }
@@ -97,6 +106,13 @@
         height: 100%;
         background: transparent;
         --poster-color: transparent;
+    }
+
+    .punto-caja {
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
     }
 
     /* Pantalla de carga propia */
