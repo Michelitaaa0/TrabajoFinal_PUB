@@ -109,7 +109,9 @@
     .final {
         background:
             var(--grano),
+            url(../img/papel-carton.webp) center top / 1100px auto repeat,   /* textura de cartón, como la caja */
             radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--color-vino) 80%, var(--color-laton)) 0%, var(--color-vino) 55%, color-mix(in srgb, var(--color-vino) 60%, black) 100%);
+        background-blend-mode: normal, soft-light, normal;
     }
     .final_modelo model-viewer {
         width: 100%;
