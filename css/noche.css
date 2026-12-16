@@ -116,6 +116,7 @@
         color: var(--color-crema);
     }
     .marcador-hora { display: block; }
+    }
     .pintas {
         display: flex;
         align-items: end;
@@ -125,16 +126,37 @@
     .pinta {
         width: clamp(20px, 2.4vw, 34px);
         height: clamp(60px, 7vw, 104px);
-        background: url("../img/pinta-padrao.png") center bottom / contain no-repeat;
+        background: url("../img/pinta-padrao.webp") center bottom / contain no-repeat;
         opacity: 0.42;
         filter: brightness(0.72);
         transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease;
     }
     .pinta.llena {
-        background-image: url("../img/pinta-cheia.png");
+        background-image: url("../img/pinta-cheia.webp");
         opacity: 1;
         filter: none;
         transform: translateY(-2px);
+    }
+    /* Desde tablet: las Guinness en columna, en la lateral derecha (se llenan de arriba abajo) */
+    @media (min-width: 48rem) {
+        .marcador {
+            left: auto;
+            right: 1.75rem;
+            top: 50%;
+            bottom: auto;
+            transform: translateY(-40%);
+            gap: 0.6rem;
+        }
+        .marcador-hora { order: 2; font-size: 1.4rem; }
+        .pintas {
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .pinta {
+            width: 20px;
+            height: 28px;
+        }
     }
 
     .noche-intro h2 { text-shadow: 0 2px 1.5rem rgb(0 0 0 / 0.45); }
@@ -148,7 +170,10 @@
        o pulsando la postal (noche.js).
        ===================================================== */
     .postal {
-        width: min(100%, 38rem);
+        width: min(100%, 36rem);
+        min-width: 0;
+        flex-shrink: 0;
+        container-type: inline-size;        /* para medir la postal con cqw */
         perspective: 1600px;
         color: var(--color-tinta);
     }
@@ -166,116 +191,56 @@
     .postal-cara {
         grid-area: 1 / 1;
         backface-visibility: hidden;
+        /* cartulina antigua: crema, con la textura de papel y los bordes tostados */
         background:
-            linear-gradient(rgb(250 244 230 / 0.8), rgb(250 244 230 / 0.8)),
-            url("../img/papel.webp") center / cover;   /* cartulina clara con un poco de textura */
+            radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(150 110 60 / 0.28) 100%),
+            linear-gradient(rgb(240 230 208 / 0.82), rgb(240 230 208 / 0.82)),
+            url("../img/papel.webp") center / cover;
         box-shadow: 0 1.4rem 2.5rem rgb(0 0 0 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.08);
     }
 
-    /* ---------- Dorso ---------- */
+    /* ---------- Dorso: la postal antigua (imagen) y el mensaje a mano encima ----------
+       La imagen va en tres trozos: arriba (POST CARD, escudo, sellos), un trozo de papel
+       que se repite en medio y abajo (el matasellos redondo). Así la postal crece con el
+       texto sin deformarse. Los % de padding se miden sobre el ANCHO de la postal. */
     .postal-dorso {
-        display: grid;
-        align-content: start;
-        grid-template-columns: 1fr;
-        gap: 1rem;
-        padding: 1.25rem 1.25rem 1.5rem;
+        position: relative;
+        min-height: 61.4cqw;                /* como mínimo, la proporción de la postal (736 × 452) */
+        padding: 18% 5% 14% 6%;             /* arriba: debajo de "POST CARD"; abajo: el matasellos */
+        background:
+            url("../img/postal-arriba.webp") top / 100% auto no-repeat,
+            url("../img/postal-abajo.webp") bottom / 100% auto no-repeat,
+            url("../img/postal-medio.webp") top / 100% auto repeat-y;
     }
-    .postal-cabecera {
-        grid-column: 1 / -1;
-        text-align: center;
-        font-family: var(--font-versalitas);
-        font-size: 0.8rem;
-        letter-spacing: 0.45em;
-        text-transform: uppercase;
-        color: var(--color-vino);
-        border-bottom: 1px solid color-mix(in srgb, var(--color-vino) 35%, transparent);
-        padding-bottom: 0.5rem;
+    /* Hueco a la derecha para que el texto no pise los sellos */
+    .postal-hueco-sellos {
+        float: right;
+        width: 22%;
+        height: 0;
+        padding-bottom: 16%;
+        margin-top: -2%;
     }
+
+    /* Todo el mensaje con la misma letra y el mismo tamaño */
     .postal-mensaje {
         font-family: var(--font-carta);
-        font-size: 1.3rem;
-        line-height: 1.3;
-        color: #2E2A4A;              /* tinta de pluma, azul muy oscuro */
+        font-size: clamp(0.85rem, 3.1cqw, 1.05rem);
+        line-height: 1.55;                  /* la letra tiene muchos rizos: necesita aire */
+        color: #2B1F17;                     /* tinta de pluma, sepia muy oscura */
     }
-    .postal-fecha { text-align: right; font-size: 1.15rem; }
+    .postal-mensaje > *,
     .postal-pub {
-        margin: 0.2rem 0 0.4rem;
-        font-family: var(--font-display);
-        font-size: clamp(1.7rem, 4vw, 2.2rem);
-        line-height: 1.05;
-        color: var(--color-vino);
+        margin: 0;
+        font-family: inherit;
+        font-size: 1em;
+        font-weight: 400;
+        line-height: inherit;
     }
-    .postal-curiosidades li { margin-top: 0.35rem; }
-    .postal-curiosidades li::before { content: "— "; }
-    .postal-pd { margin-top: 0.6rem; }
+    .postal-curiosidades li::before { content: "- "; }
     .postal-firma {
-        text-align: right;
-        font-size: 1.7rem;
-        font-weight: 600;
-        rotate: -4deg;
-    }
-
-    .postal-direccion {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        min-height: 9rem;
-        padding-top: 0.5rem;
-        border-top: 1px solid color-mix(in srgb, var(--color-vino) 35%, transparent);
-    }
-    .postal-sello {
-        position: absolute;
-        top: 0.6rem;
-        right: 0;
-        width: 5.2rem;
-        rotate: 4deg;
-        filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.25));
-    }
-    .postal-sello img { width: 100%; height: auto; }
-    .postal-sello-texto,
-    .postal-sello-valor {
-        position: absolute;
-        font-family: var(--font-versalitas);
-        color: var(--color-vino);
-    }
-    .postal-sello-texto { top: 12%; left: 0; right: 0; text-align: center; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
-    .postal-sello-valor { top: 25%; right: 14%; font-size: 0.6rem; }
-    .postal-matasellos {
-        position: absolute;
-        top: 1.8rem;
-        right: 2.6rem;
-        width: 8.5rem;
-        rotate: -14deg;
-        color: color-mix(in srgb, var(--color-tinta) 75%, transparent);
-        pointer-events: none;
-    }
-    .postal-linea {
-        max-width: 60%;
-        padding: 0.1rem 0.2rem 0;
-        font-family: var(--font-carta);
-        font-size: 1.15rem;
-        line-height: 1.5;
-        color: #2E2A4A;
-        border-bottom: 1px dotted color-mix(in srgb, var(--color-tinta) 55%, transparent);
-    }
-    .postal-linea:last-child { text-transform: uppercase; letter-spacing: 0.15em; }
-
-    /* Desde tablet: mensaje a la izquierda, dirección y sello a la derecha */
-    @media (min-width: 40rem) {
-        .postal-dorso {
-            grid-template-columns: 1.55fr 1fr;
-            gap: 0 1.5rem;
-            padding: 1.5rem 1.75rem 1.75rem;
-        }
-        .postal-direccion {
-            justify-content: flex-start;
-            padding: 9.5rem 0 0 1.5rem;
-            border-top: 0;
-            border-left: 1px solid color-mix(in srgb, var(--color-vino) 35%, transparent);
-        }
-        .postal-linea { max-width: none; }
-        .postal-matasellos { top: 2.6rem; right: 2.2rem; }
+        position: absolute;                 /* abajo a la derecha, lejos del matasellos */
+        right: 7%;
+        bottom: 7%;
     }
 
     /* ---------- Frente: el pub ---------- */

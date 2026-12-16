@@ -62,6 +62,21 @@
     font-display: swap;
 }
 
+/* Quick Signature (hptypework): SOLO uso personal, nada comercial (ver
+   fonts/Quick-Signature-LICENCIA.txt). No trae "¡" ni "—": salen en la fuente de reserva. */
+@font-face {
+    font-family: "Quick Signature";
+    src: url(../fonts/quick-signature.woff2) format("woff2");
+    font-display: swap;
+    size-adjust: 300%;   /* sus letras son diminutas dentro del cuerpo: las agrandamos */
+}
+/* Loveletter No 9 (Levi, loremipsum.ro): gratis para proyectos personales y sin ánimo
+   de lucro (ver fonts/Loveletter-No-9-LICENCIA.txt). Para vender, hace falta la licencia comercial. */
+@font-face {
+    font-family: "Loveletter No 9";
+    src: url(../fonts/loveletter-no-9.woff2) format("woff2");
+    font-display: swap;
+}
 
 /* ================= 1 · BASE ================= */
 @layer base {
@@ -100,7 +115,7 @@
         /* Cartón/papel reciclado de verdad (img/papel-carton.webp), con los bordes un poco tostados */
         background:
             radial-gradient(ellipse at 50% 45%, transparent 60%, rgb(110 75 35 / 0.12) 100%),
-            url(../img/papel-carton.webp) center / cover,
+            url(../img/papel-carton.webp) center top / 1100px auto repeat,  /* a tamaño real: con "cover" en una sección alta, el grano se veía enorme */
             var(--color-papel);
     }
 
@@ -117,12 +132,22 @@
     }
     .saltar:focus { top: 1rem; }
 
-    /* ---------- COMÚN · Cabecera ---------- */
+    /* ---------- COMÚN · Cabecera: limpia, vino oscuro, línea fina debajo ---------- */
     .cabecera {
-        background: color-mix(in srgb, var(--color-vino) 82%, transparent);
+        background: color-mix(in srgb, var(--color-vino) 94%, transparent);
         backdrop-filter: blur(10px);
-        border-bottom: 1px solid color-mix(in srgb, var(--color-laton) 35%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, var(--color-crema) 14%, transparent);
+        color: var(--color-crema);
     }
+    .logo {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-crema);
+        white-space: nowrap;
+    }
+    .logo-pocket { color: var(--color-tiza); }
 
     /* ---------- COMÚN · Menú (desplegable en móvil) ---------- */
     .menu {
@@ -134,8 +159,7 @@
         inset: 4rem 0 auto 0;
         padding: 2rem 1.5rem 2.5rem;
         background: var(--color-vino);
-        border-bottom: 1px solid var(--color-laton);
-        font-size: 1.25rem;
+        border-bottom: 1px solid color-mix(in srgb, var(--color-crema) 14%, transparent);
     }
     @media (min-width: 48rem) {
         .menu,
@@ -145,30 +169,48 @@
             padding: 0;
             background: none;
             border: 0;
-            font-size: 0.95rem;
         }
     }
 
     .menu-enlace {
         position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-family: var(--font-menu);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-crema);
         transition: color 0.2s;
     }
-    .menu-enlace::after { /* subrayado de latón que crece */
+    .menu-enlace:hover,
+    .menu-enlace:focus-visible { color: var(--color-tiza); }
+    .menu.abierto .menu-enlace { font-size: 0.95rem; }
+    .menu-enlace::after { /* subrayado fino que crece */
         content: "";
         position: absolute;
         left: 0;
-        right: 0;
-        bottom: -4px;
+        right: 0.14em;
+        bottom: -5px;
         height: 1px;
-        background: var(--color-laton);
+        background: currentColor;
         transform: scaleX(0);
         transform-origin: left;
         transition: transform 0.3s ease;
     }
-    .menu-enlace:hover,
-    .menu-enlace:focus-visible { color: var(--color-tiza); }
     .menu-enlace:hover::after,
     .menu-enlace:focus-visible::after { transform: scaleX(1); }
+    .menu-encargar::after { left: 1.35rem; }    /* el subrayado, solo debajo de la palabra */
+    .menu-icono {
+        width: 0.95rem;
+        height: 0.95rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.2;
+        stroke-linejoin: round;
+    }
 
     .boton-menu {
         display: grid;
@@ -180,7 +222,7 @@
     .boton-menu-linea {
         display: block;
         width: 26px;
-        height: 2px;
+        height: 1.5px;
         background: var(--color-crema);
         transition: transform 0.3s ease;
     }
