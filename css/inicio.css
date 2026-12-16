@@ -60,8 +60,7 @@
         width: clamp(3.2rem, 7vw, 5.5rem);
         aspect-ratio: 2 / 3;
         border-radius: 0.4rem;
-        border: 0.25rem solid #fff;
-        background: #fff url(../img/dorso.webp) center / cover;
+        background: url(../img/dorso.webp) center / cover;
         box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.4);
         rotate: var(--r);
         opacity: 0.85;

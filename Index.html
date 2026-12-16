@@ -137,19 +137,8 @@
                 <div class="inicio-textos relative z-10 mt-4 w-full max-w-2xl">
                     <div class="inicio-texto">
                         <p class="inicio-antetitulo text-xs uppercase tracking-[0.3em] text-laton">Una baraja ilustrada · 13 pubs de Londres</p>
-                        <h1 id="inicio-titulo" class="mt-3 font-display text-4xl uppercase leading-[0.95] tracking-[0.12em] sm:text-5xl lg:text-6xl">
-                            <span class="linea"><span class="linea-texto">Pub Crawl</span></span>
-                            <span class="linea"><span class="linea-texto font-caligrafia text-[1.25em] normal-case tracking-normal text-tiza">in a Pocket</span></span>
-                        </h1>
                         <p class="inicio-subtitulo mt-3 font-display text-xl italic text-crema/85 md:text-2xl">Una noche por Londres, contada con el scroll</p>
-                        <button id="campanilla" class="boton boton--laton mt-5" type="button">
-                            <svg class="campanilla-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1.5 1.5 0 0 1 1.5 1.5v.6A6 6 0 0 1 18 11v4l2 2v1H4v-1l2-2v-4a6 6 0 0 1 4.5-5.9v-.6A1.5 1.5 0 0 1 12 3Zm-2 16h4a2 2 0 0 1-4 0Z"/></svg>
-                            Ring for drinks
-                        </button>
                         <p class="mt-4 font-mano italic text-xl text-tiza">pulsa la campanilla y empieza la noche ↓</p>
-                    </div>
-
-                    <div class="inicio-mazo">
                         <h2 class="font-display text-4xl leading-tight md:text-6xl">13 pubs, 13 cartas.</h2>
                         <p class="mx-auto mt-3 max-w-md text-crema/85">Cada carta es la fachada de un pub dibujada a mano. Levanta la primera y empieza la ruta.</p>
                     </div>
@@ -1175,6 +1164,45 @@
                     <p id="encargar" class="baraja-precio mt-6 font-display text-5xl">€&nbsp;—</p>
                     <a class="boton boton--vino mt-6" href="mailto:contact@pillartss.com?subject=Pub%20Crawl%20in%20a%20Pocket">Encargar la baraja</a>
                     <p class="mt-7 font-caligrafia text-4xl text-laton">cabe en el bolsillo, palabra</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- La caja se cierra: cierre del recorrido -->
+        <section id="final" class="final" aria-labelledby="final-titulo">
+            <div class="final-escena flex min-h-svh flex-col items-center justify-center overflow-clip px-5 pt-20 pb-8 text-center md:px-10">
+                <!-- La caja, esta vez cerrada (mismo modelo 3D, diferente animación) -->
+                <div class="final_modelo relative h-[52svh] w-full md:h-[62svh]">
+                    <model-viewer id="visor-caja-final"
+                        src="models/caja.glb"
+                        alt="Caja de la baraja Pub Crawl in a Pocket en 3D"
+                        animation-name="cerrar"
+                        animation-crossfade-duration="0"
+                        camera-orbit="0deg 42deg 82%"
+                        max-camera-orbit="Infinity 180deg 300%"
+                        camera-controls
+                        disable-zoom
+                        disable-pan
+                        touch-action="pan-y"
+                        interaction-prompt="none"
+                        shadow-intensity="1"
+                        exposure="1.05">
+                        <div slot="progress-bar" class="carga">
+                            <p class="font-mano italic text-2xl text-tiza">Cerrando la caja…</p>
+                            <span class="carga-linea"><span class="carga-barra"></span></span>
+                        </div>
+                    </model-viewer>
+                </div>
+
+                <!-- Textos finales: agradecimientos y cierre -->
+                <div class="final-textos relative z-10 mt-4 w-full max-w-2xl">
+                    <div class="final-texto">
+                        <p class="final-antetitulo text-xs uppercase tracking-[0.3em] text-laton">Gracias por participar</p>
+                        <p class="final-subtitulo mt-3 font-display text-xl italic text-crema/85 md:text-2xl">Esperamos que hayas disfrutado del recorrido</p>
+                        <p class="mt-4 font-mano italic text-xl text-tiza">pulsa la campanilla para cerrar la caja ↓</p>
+                        <h2 class="font-display text-4xl leading-tight md:text-6xl">Fin del recorrido.</h2>
+                        <p class="mx-auto mt-3 max-w-md text-crema/85">Cada carta regresa a su sitio, pero la noche sigue. ¡Hasta la próxima!</p>
+                    </div>
                 </div>
             </div>
         </section>
