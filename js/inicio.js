@@ -51,10 +51,8 @@ campanilla.addEventListener("click", function () {
     irA("#noche"); // función de main.js
 });
 
-/* ---------- 3 · SIN MOVIMIENTO: la caja se gira a mano ---------- */
-if (movimientoReducido) {
-    visorCaja.setAttribute("camera-controls", "");
-} else {
+/* ---------- 3 · LA CAJA SE GIRA ARRASTRANDO (camera-controls en el HTML) ---------- */
+if (!movimientoReducido) {
     /* ---------- 4 · INTRO (timeline al cargar) ---------- */
     const intro = gsap.timeline({ defaults: { duration: 0.9, ease: "power3.out" } });
 
@@ -69,7 +67,7 @@ if (movimientoReducido) {
         .from(".decoracion > *", { autoAlpha: 0, scale: 0.6, stagger: 0.08, ease: "back.out(1.7)" }, 0.6);
 
     /* ---------- 5 · LA CAJA SE ABRE (sticky + scrub) ---------- */
-    const caja = { abrir: 0, giro: -20, altura: 60, distancia: 105 }; // igual que camera-orbit en el HTML
+    const caja = { abrir: 0, giro: -20, altura: 60, distancia: 80 }; // igual que camera-orbit en el HTML
 
     function moverCaja() {
         // hasta que no carga el modelo, no movemos nada
@@ -114,7 +112,7 @@ if (movimientoReducido) {
 
     // en móvil la cámara se aleja más para que se vea la tapa abierta
     const alejarCamara = function () {
-        return window.innerWidth < 768 ? 150 : 100;
+        return window.innerWidth < 768 ? 125 : 82;
     };
 
     abrirCaja
