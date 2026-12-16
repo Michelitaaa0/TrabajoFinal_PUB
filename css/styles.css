@@ -354,6 +354,138 @@
     }
     .carta-giro .carta-frente { transform: rotateY(180deg); }
 
+    /* ---------- COMÚN · Pie de página ----------
+       Arriba una invitación escrita a mano; en medio marca, enlaces y redes;
+       abajo una línea fina y los créditos. Mobile first: todo en columna. */
+    .pie {
+        background:
+            linear-gradient(rgb(25 4 10 / 0.45), rgb(25 4 10 / 0.45)),
+            url(../img/papel-carton.webp) center top / 1100px auto repeat,
+            var(--color-vino);
+        background-blend-mode: normal, soft-light, normal;
+        color: var(--color-crema);
+    }
+    .pie-dentro {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 4rem 1.5rem 2rem;
+    }
+    .pie a { transition: color 0.2s, border-color 0.2s; }
+    .pie a:hover,
+    .pie a:focus-visible { color: var(--color-tiza); }
+
+    .pie-invitacion {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding-bottom: 3rem;
+        border-bottom: 1px solid color-mix(in srgb, var(--color-crema) 25%, transparent);
+    }
+    .pie-mano {
+        font-family: var(--font-carta);
+        font-size: clamp(1.9rem, 7vw, 2.8rem);
+        line-height: 1.6;                   /* la letra tiene rizos largos: necesita aire */
+        color: var(--color-tiza);
+    }
+    .pie-texto {
+        max-width: 28rem;
+        margin-top: 1.75rem;
+        font-family: var(--font-body);
+        font-size: 1.05rem;
+        line-height: 1.5;
+        color: color-mix(in srgb, var(--color-crema) 85%, transparent);
+    }
+    .pie-flecha { width: 7rem; flex-shrink: 0; color: var(--color-crema); }
+    .pie-flecha svg { width: 100%; overflow: visible; }
+    .pie-flecha path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .pie-flecha .pie-linea { transition: transform 0.3s ease; }
+    .pie-flecha:hover .pie-linea,
+    .pie-flecha:focus-visible .pie-linea { transform: translateX(6px); }
+
+    .pie-medio {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem 1.5rem;
+        padding: 3rem 0;
+        border-bottom: 1px solid color-mix(in srgb, var(--color-crema) 25%, transparent);
+    }
+    .pie-marca {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .pie-sello {
+        display: grid;
+        place-items: center;
+        width: 3.4rem;
+        height: 3.4rem;
+        border: 1px solid color-mix(in srgb, var(--color-crema) 60%, transparent);
+        border-radius: 50%;
+    }
+    .pie-sello img { width: 1.9rem; height: auto; }
+    .pie-nombre {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+    .pie-nombre em { font-style: italic; text-transform: none; letter-spacing: 0.02em; color: var(--color-tiza); }
+
+    .pie-columna { display: flex; flex-direction: column; gap: 0.7rem; }
+    .pie-titulo {
+        margin-bottom: 0.3rem;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        color: color-mix(in srgb, var(--color-crema) 70%, transparent);
+    }
+    .pie-columna a {
+        width: fit-content;
+        font-family: var(--font-menu);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+        text-decoration-thickness: 1px;
+    }
+    .pie-columna a[href^="mailto"],
+    .pie-columna a[href^="http"] { text-transform: none; letter-spacing: 0.02em; font-size: 0.8rem; }
+
+    .pie-redes { grid-column: 1 / -1; display: flex; gap: 0.6rem; }
+    .pie-redes a {
+        display: grid;
+        place-items: center;
+        width: 2.8rem;
+        height: 2.8rem;
+        border: 1px solid color-mix(in srgb, var(--color-crema) 70%, transparent);
+        border-radius: 50%;
+    }
+    .pie-redes a:hover,
+    .pie-redes a:focus-visible { border-color: var(--color-tiza); }
+    .pie-redes svg { width: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .pie-redes .lleno { fill: currentColor; stroke: none; }
+
+    .pie-abajo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding-top: 1.75rem;
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        color: color-mix(in srgb, var(--color-crema) 75%, transparent);
+    }
+
+    /* Desde tablet: invitación en fila, y marca | columnas | redes en una línea */
+    @media (min-width: 48rem) {
+        .pie-dentro { padding: 5rem 2.5rem 2.25rem; }
+        .pie-invitacion { flex-direction: row; align-items: center; justify-content: space-between; }
+        .pie-flecha { width: 8.5rem; }
+        .pie-medio { grid-template-columns: 2fr 1fr 1fr auto; align-items: start; }
+        .pie-marca, .pie-redes { grid-column: auto; }
+        .pie-abajo { flex-direction: row; justify-content: space-between; gap: 1.5rem; }
+    }
+
 }
 
 
