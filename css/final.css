@@ -1,7 +1,12 @@
-
+/* =========================================================
+   final.css · 3 · LAST ORDERS + 4 · LA BARAJA · rama seccion-final · Pilar
+   Va en la capa "components" (el orden de capas está en styles.css).
+   ========================================================= */
 
 @layer components {
-  
+    /* =====================================================
+       3 · LAST ORDERS  (rama seccion-final · Pilar)
+       ===================================================== */
     .last-orders { position: relative; overflow: clip; }
     .sello-last {
         position: absolute;
@@ -13,7 +18,7 @@
         opacity: 0.75;
     }
     .sello-last .sello { position: static; width: 100%; rotate: none; color: inherit; opacity: 1; }
-  
+    /* Al sonar la campana, el matasellos "cae" sobre el papel */
     .anim .sello-last { opacity: 0; }
     .sonando .sello-last { animation: estampar 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 1.6s both; }
     @keyframes estampar {
@@ -21,24 +26,11 @@
         to   { opacity: 0.75; scale: 1; }
     }
 
-    .campana {
-        width: clamp(5rem, 14vw, 8rem);
-        overflow: visible;
-    }
-    .campana path,
-    .campana circle {
-        fill: none;
-        stroke: var(--color-vino);
-        stroke-width: 3;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
-    .campana-cuerpo path:nth-child(2) { fill: var(--color-laton); }
-    .campana-cuerpo circle { fill: var(--color-vino); }
-   
-    .campana-cuerpo {
-        transform-box: view-box;
-        transform-origin: 60px 14px; 
+    /* La campana ilustrada: gira desde la argola de arriba, donde cuelga */
+    .campana-ilustracion {
+        width: clamp(6rem, 16vw, 10rem);
+        height: auto;
+        transform-origin: 10% 2%;
     }
 
     .last-titulo [aria-hidden] {
@@ -46,11 +38,12 @@
         transform-origin: 50% 0;
     }
 
+    /* Con animaciones: las letras esperan arriba hasta que suena la campana */
     .anim .last-titulo [aria-hidden] { opacity: 0; translate: 0 -1.2em; }
     .anim .last-ding { opacity: 0; }
 
-   
-    .sonando .campana-cuerpo { animation: balancear 0.9s ease-in-out 3; }
+    /* .sonando la pone ScrollTrigger (toggleClass) al entrar en la sección */
+    .sonando .campana-ilustracion { animation: balancear 0.9s ease-in-out 3; }
     .sonando .last-titulo [aria-hidden] { animation: caer 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
     .sonando .last-ding { animation: aparecer 0.6s ease-out 1.4s both; }
 
@@ -68,8 +61,8 @@
 
     @keyframes balancear {
         0%, 100% { rotate: 0deg; }
-        25%      { rotate: 16deg; }
-        75%      { rotate: -16deg; }
+        25%      { rotate: -22deg; }
+        75%      { rotate: 14deg; }
     }
     @keyframes caer {
         from { opacity: 0; translate: 0 -1.2em; rotate: -8deg; }
@@ -81,7 +74,11 @@
     }
 
 
-  
+    /* =====================================================
+       4 · LA BARAJA  (rama seccion-final · Pilar)
+       ===================================================== */
+
+    /* Sin animaciones: las cinco cartas en fila, boca arriba */
     .baraja-abanico {
         display: flex;
         flex-wrap: wrap;
@@ -91,7 +88,7 @@
     .baraja-abanico .carta { --ancho-carta: clamp(7.5rem, 26vw, 12rem); }
 
 
-   
+    /* Con animaciones: las cartas apiladas en el centro (GSAP las abre) */
     .anim .baraja-abanico {
         position: relative;
         display: block;
@@ -105,4 +102,19 @@
         translate: -50% -50%;
     }
     .anim .baraja-texto > * { will-change: transform, opacity; }
+
+    /* =====================================================
+       5 · LA CAJA SE CIERRA  (Diego)
+       ===================================================== */
+    .final {
+        background:
+            var(--grano),
+            radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--color-vino) 80%, var(--color-laton)) 0%, var(--color-vino) 55%, color-mix(in srgb, var(--color-vino) 60%, black) 100%);
+    }
+    .final_modelo model-viewer {
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        --poster-color: transparent;
+    }
 }
