@@ -82,8 +82,623 @@
         
 
        
-        <section id="noche" class="min-h-svh">
+        <!-- ================= 2 · LA NOCHE · 13 PUBS (rama seccion-noche · Michela) ================= -->
+        <section id="noche" class="noche relative" aria-labelledby="noche-titulo">
+
+            <!-- El cielo: se queda fijo (pin) y pasa del atardecer a la medianoche (scrub) -->
+            <div class="cielo">
+                <div class="cielo-capa cielo-tarde" aria-hidden="true"></div>
+                <div class="cielo-capa cielo-anochecer" aria-hidden="true"></div>
+                <div class="cielo-capa cielo-medianoche" aria-hidden="true"></div>
+                <div class="cielo-estrellas" aria-hidden="true"></div>
+                <span class="cielo-luna" aria-hidden="true"></span>
+                <!-- PROVISIONAL: la silueta de Londres. Con la ilustración de Pilar:
+                     <img class="cielo-ciudad" src="img/ciudad.webp" alt=""> -->
+                <svg class="cielo-ciudad" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 200V150h40v-20h50v30h30v-45h25v-15h10V60l8-24 8 24v40h10v15h25v40h40v-30h20v-25h30v40h35V80l30-45 30 45v45h40v-25h25v-30h12l13-30 13 30h12v30h25v45h40v-35h30V35l12-30 12 30v130h35v-35h45v-20h30v35h20v-70l8-10 8 10v70h40v-50h35v30h50v-45h25v65h40v-35h30v20h50v-40h30v30h45v-25h35v50h40v-20h30v35z"/>
+                </svg>
+                    <!-- Marcador: la hora y las pintas (dentro del cielo, así se quedan fijos con él) -->
+                <div class="marcador" aria-hidden="true">
+                    <p class="marcador-hora font-display text-3xl md:text-4xl">18:30</p>
+                    <ol class="pintas">
+                            <li class="pinta"><span class="sr-only">Pinta 1</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 2</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 3</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 4</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 5</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 6</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 7</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 8</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 9</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 10</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 11</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 12</span></li>
+                        <li class="pinta"><span class="sr-only">Pinta 13</span></li>
+                    </ol>
+                </div>
+
+                <!-- La ruta: las 13 paradas, se marca la actual (noche.js) -->
+                <nav class="ruta" aria-label="La ruta">
+                    <p class="ruta-titulo">La ruta</p>
+                    <ol>
+                        <li class="ruta-parada"><a href="#parada-1"><time>18:30</time> <span class="ruta-nombre">The Prospect of Whitby</span> <span class="ruta-carta">A♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-2"><time>18:55</time> <span class="ruta-nombre">Blue Anchor</span> <span class="ruta-carta">2♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-3"><time>19:20</time> <span class="ruta-nombre">The Devonshire</span> <span class="ruta-carta">3♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-4"><time>19:45</time> <span class="ruta-nombre">Golden Eagle</span> <span class="ruta-carta">4♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-5"><time>20:10</time> <span class="ruta-nombre">Kings Head</span> <span class="ruta-carta">5♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-6"><time>20:35</time> <span class="ruta-nombre">The Cadogan Arms</span> <span class="ruta-carta">6♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-7"><time>21:00</time> <span class="ruta-nombre">The Surprise</span> <span class="ruta-carta">7♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-8"><time>21:25</time> <span class="ruta-nombre">Sun in Splendour</span> <span class="ruta-carta">8♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-9"><time>21:50</time> <span class="ruta-nombre">The Black Friar</span> <span class="ruta-carta">9♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-10"><time>22:15</time> <span class="ruta-nombre">Ye Olde Cheshire Cheese</span> <span class="ruta-carta">10♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-11"><time>22:40</time> <span class="ruta-nombre">Coach and Horses</span> <span class="ruta-carta">J♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-12"><time>23:15</time> <span class="ruta-nombre">The Churchill Arms</span> <span class="ruta-carta">Q♥</span></a></li>
+                        <li class="ruta-parada"><a href="#parada-13"><time>23:45</time> <span class="ruta-nombre">The Holly Bush</span> <span class="ruta-carta">K♥</span></a></li>
+                    </ol>
+                </nav>
+
+                <!-- El reloj de la noche: de 18:00 a 00:00, avanza con el scroll -->
+                <div class="reloj" aria-hidden="true">
+                    <span>18:00</span>
+                    <span class="reloj-linea"><span class="reloj-punto"></span></span>
+                    <span>00:00</span>
+                </div>
+            </div>
+
+            <header class="noche-intro relative z-10 flex min-h-svh flex-col items-center justify-center px-6 text-center">
+                <p class="text-xs uppercase tracking-[0.3em] text-tiza">18:30 · Chelsea</p>
+                <h2 id="noche-titulo" class="mt-4 font-display text-5xl md:text-7xl">La noche cabe en el bolsillo</h2>
+                <p class="mt-4 max-w-md text-crema/85">Trece paradas, de pub en pub, mientras el cielo pasa del atardecer a la medianoche.</p>
+            </header>
+
+            <ol class="paradas relative z-10">
+
+                <li id="parada-1" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row md:gap-16 lg:px-16" data-hora="18:30">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/a.webp" alt="Carta As de corazones: The Prospect of Whitby" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-0" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-0" startOffset="50%" text-anchor="middle">WAPPING · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">18:30</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 1 · <time>18:30</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">The Prospect of Whitby</h3>
+                        <p class="mt-1 text-sm text-crema/70">Wapping</p>
+                        <p class="mt-4 leading-relaxed">Ventanas de cuadros, letras doradas y el Támesis justo detrás de la barra.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">¡pide junto al río!</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/prospect-of-whitby.webp" alt="Ilustración de la fachada de The Prospect of Whitby">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 1 · 18:30 · Wapping</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">The Prospect of Whitby</h3>
+                                <p class="mt-4 leading-relaxed">Ventanas de cuadros, letras doradas y el Támesis justo detrás de la barra.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de The Prospect of Whitby: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">¡pide junto al río!</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-2" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row-reverse md:gap-16 lg:px-16" data-hora="18:55">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/2.webp" alt="Carta 2 de corazones: Blue Anchor" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-1" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-1" startOffset="50%" text-anchor="middle">HAMMERSMITH · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">18:55</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 2 · <time>18:55</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">Blue Anchor</h3>
+                        <p class="mt-1 text-sm text-crema/70">Hammersmith</p>
+                        <p class="mt-4 leading-relaxed">Fachada blanca, balcón azul y mesas de madera mirando al río.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">desde 1722</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/blue-anchor.webp" alt="Ilustración de la fachada de Blue Anchor">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 2 · 18:55 · Hammersmith</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">Blue Anchor</h3>
+                                <p class="mt-4 leading-relaxed">Fachada blanca, balcón azul y mesas de madera mirando al río.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de Blue Anchor: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">desde 1722</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-3" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row md:gap-16 lg:px-16" data-hora="19:20">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/3.webp" alt="Carta 3 de corazones: The Devonshire" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-2" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-2" startOffset="50%" text-anchor="middle">SOHO · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">19:20</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 3 · <time>19:20</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">The Devonshire</h3>
+                        <p class="mt-1 text-sm text-crema/70">Soho</p>
+                        <p class="mt-4 leading-relaxed">Ladrillo rojo, hiedra hasta el techo y la Guinness más famosa de Soho.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">pide una Guinness</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/devonshire.webp" alt="Ilustración de la fachada de The Devonshire">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 3 · 19:20 · Soho</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">The Devonshire</h3>
+                                <p class="mt-4 leading-relaxed">Ladrillo rojo, hiedra hasta el techo y la Guinness más famosa de Soho.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de The Devonshire: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">pide una Guinness</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-4" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row-reverse md:gap-16 lg:px-16" data-hora="19:45">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/4.webp" alt="Carta 4 de corazones: Golden Eagle" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-3" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-3" startOffset="50%" text-anchor="middle">MARYLEBONE · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">19:45</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 4 · <time>19:45</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">Golden Eagle</h3>
+                        <p class="mt-1 text-sm text-crema/70">Marylebone</p>
+                        <p class="mt-4 leading-relaxed">Un pub pequeño de puertas rojas y jardineras llenas de flores.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">traditional family run pub</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/golden-eagle.webp" alt="Ilustración de la fachada de Golden Eagle">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 4 · 19:45 · Marylebone</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">Golden Eagle</h3>
+                                <p class="mt-4 leading-relaxed">Un pub pequeño de puertas rojas y jardineras llenas de flores.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de Golden Eagle: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">traditional family run pub</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-5" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row md:gap-16 lg:px-16" data-hora="20:10">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/5.webp" alt="Carta 5 de corazones: Kings Head" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-4" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-4" startOffset="50%" text-anchor="middle">LONDRES · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">20:10</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 5 · <time>20:10</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">Kings Head</h3>
+                        <p class="mt-1 text-sm text-crema/70">Londres</p>
+                        <p class="mt-4 leading-relaxed">Una esquina de ladrillo con torreta, imposible de no ver desde la calle.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">mira la torre</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/kings-head.webp" alt="Ilustración de la fachada de Kings Head">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 5 · 20:10 · Londres</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">Kings Head</h3>
+                                <p class="mt-4 leading-relaxed">Una esquina de ladrillo con torreta, imposible de no ver desde la calle.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de Kings Head: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">mira la torre</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-6" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row-reverse md:gap-16 lg:px-16" data-hora="20:35">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/6.webp" alt="Carta 6 de corazones: The Cadogan Arms" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-5" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-5" startOffset="50%" text-anchor="middle">CHELSEA · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">20:35</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 6 · <time>20:35</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">The Cadogan Arms</h3>
+                        <p class="mt-1 text-sm text-crema/70">Chelsea</p>
+                        <p class="mt-4 leading-relaxed">Columnas de madera, flores en la cornisa y el primer brindis de la noche.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">mesa junto a la ventana</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/cadogan-arms.webp" alt="Ilustración de la fachada de The Cadogan Arms">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 6 · 20:35 · Chelsea</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">The Cadogan Arms</h3>
+                                <p class="mt-4 leading-relaxed">Columnas de madera, flores en la cornisa y el primer brindis de la noche.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de The Cadogan Arms: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">mesa junto a la ventana</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-7" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row md:gap-16 lg:px-16" data-hora="21:00">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/7.webp" alt="Carta 7 de corazones: The Surprise" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-6" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-6" startOffset="50%" text-anchor="middle">CHELSEA · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">21:00</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 7 · <time>21:00</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">The Surprise</h3>
+                        <p class="mt-1 text-sm text-crema/70">Chelsea</p>
+                        <p class="mt-4 leading-relaxed">Un pub de barrio con toldos de rayas rojas y bancos en la puerta.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">¡siéntate fuera!</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/the-surprise.webp" alt="Ilustración de la fachada de The Surprise">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 7 · 21:00 · Chelsea</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">The Surprise</h3>
+                                <p class="mt-4 leading-relaxed">Un pub de barrio con toldos de rayas rojas y bancos en la puerta.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de The Surprise: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">¡siéntate fuera!</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-8" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row-reverse md:gap-16 lg:px-16" data-hora="21:25">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/8.webp" alt="Carta 8 de corazones: Sun in Splendour" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-7" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-7" startOffset="50%" text-anchor="middle">NOTTING HILL · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">21:25</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 8 · <time>21:25</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">Sun in Splendour</h3>
+                        <p class="mt-1 text-sm text-crema/70">Notting Hill</p>
+                        <p class="mt-4 leading-relaxed">Amarillo como el sol, a un paso de Portobello Road.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">el patio de atrás</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/sun-in-splendour.webp" alt="Ilustración de la fachada de Sun in Splendour">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 8 · 21:25 · Notting Hill</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">Sun in Splendour</h3>
+                                <p class="mt-4 leading-relaxed">Amarillo como el sol, a un paso de Portobello Road.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de Sun in Splendour: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">el patio de atrás</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-9" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row md:gap-16 lg:px-16" data-hora="21:50">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/9.webp" alt="Carta 9 de corazones: The Black Friar" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-8" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-8" startOffset="50%" text-anchor="middle">BLACKFRIARS · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">21:50</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 9 · <time>21:50</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">The Black Friar</h3>
+                        <p class="mt-1 text-sm text-crema/70">Blackfriars</p>
+                        <p class="mt-4 leading-relaxed">Un pub art nouveau con un fraile de bronce en la esquina.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">¡saluda al fraile!</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/black-friar.webp" alt="Ilustración de la fachada de The Black Friar">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 9 · 21:50 · Blackfriars</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">The Black Friar</h3>
+                                <p class="mt-4 leading-relaxed">Un pub art nouveau con un fraile de bronce en la esquina.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de The Black Friar: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">¡saluda al fraile!</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-10" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row-reverse md:gap-16 lg:px-16" data-hora="22:15">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/10.webp" alt="Carta 10 de corazones: Ye Olde Cheshire Cheese" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-9" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-9" startOffset="50%" text-anchor="middle">FLEET STREET · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">22:15</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 10 · <time>22:15</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">Ye Olde Cheshire Cheese</h3>
+                        <p class="mt-1 text-sm text-crema/70">Fleet Street</p>
+                        <p class="mt-4 leading-relaxed">Sótanos, pasillos y rincones donde bebían Dickens y Twain.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">baja al sótano</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/cheshire-cheese.webp" alt="Ilustración de la fachada de Ye Olde Cheshire Cheese">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 10 · 22:15 · Fleet Street</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">Ye Olde Cheshire Cheese</h3>
+                                <p class="mt-4 leading-relaxed">Sótanos, pasillos y rincones donde bebían Dickens y Twain.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de Ye Olde Cheshire Cheese: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">baja al sótano</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-11" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row md:gap-16 lg:px-16" data-hora="22:40">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/j.webp" alt="Carta J de corazones: Coach and Horses" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-10" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-10" startOffset="50%" text-anchor="middle">LONDRES · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">22:40</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 11 · <time>22:40</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">Coach and Horses</h3>
+                        <p class="mt-1 text-sm text-crema/70">Londres</p>
+                        <p class="mt-4 leading-relaxed">Vigas negras, ventanas de rombos y una lámpara dorada en la puerta.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">fish &amp; chips</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/coach-and-horses.webp" alt="Ilustración de la fachada de Coach and Horses">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 11 · 22:40 · Londres</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">Coach and Horses</h3>
+                                <p class="mt-4 leading-relaxed">Vigas negras, ventanas de rombos y una lámpara dorada en la puerta.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de Coach and Horses: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">fish &amp; chips</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-12" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row-reverse md:gap-16 lg:px-16" data-hora="23:15">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/q.webp" alt="Carta Q de corazones: The Churchill Arms" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-11" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-11" startOffset="50%" text-anchor="middle">KENSINGTON · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">23:15</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 12 · <time>23:15</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">The Churchill Arms</h3>
+                        <p class="mt-1 text-sm text-crema/70">Kensington</p>
+                        <p class="mt-4 leading-relaxed">La fachada más fotografiada de Londres, cubierta de flores y banderas.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">¡mira arriba!</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/churchill-arms.webp" alt="Ilustración de la fachada de The Churchill Arms">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 12 · 23:15 · Kensington</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">The Churchill Arms</h3>
+                                <p class="mt-4 leading-relaxed">La fachada más fotografiada de Londres, cubierta de flores y banderas.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de The Churchill Arms: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">¡mira arriba!</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+                <li id="parada-13" class="parada flex min-h-svh flex-col items-center justify-center gap-8 px-6 py-24 md:flex-row md:gap-16 lg:px-16" data-hora="23:45">
+                    <div class="parada-carta carta-volteable">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/k.webp" alt="Carta K de corazones: The Holly Bush" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                        <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-12" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-12" startOffset="50%" text-anchor="middle">HAMPSTEAD · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">23:45</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+                    </div>
+                    <article class="parada-texto max-w-sm text-crema">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">Parada 13 · <time>23:45</time></p>
+                        <h3 class="mt-2 font-display text-4xl leading-tight md:text-5xl">The Holly Bush</h3>
+                        <p class="mt-1 text-sm text-crema/70">Hampstead</p>
+                        <p class="mt-4 leading-relaxed">Escondido en una cuesta de Hampstead. Última ronda.</p>
+                        <p class="mt-4 font-mano italic text-2xl text-tiza">¡last orders!</p>
+                        <button class="boton boton--laton abrir-historia mt-5" type="button">Su historia</button>
+                        <!-- Lo que se ve en la ventana de la historia (noche.js lo copia al <dialog>) -->
+                        <template class="historia-contenido">
+                            <figure class="historia-ilustracion">
+                                <img src="img/pubs/holly-bush.webp" alt="Ilustración de la fachada de The Holly Bush">
+                            </figure>
+                            <div class="historia-texto">
+                                <p class="text-xs uppercase tracking-[0.3em] text-laton">Parada 13 · 23:45 · Hampstead</p>
+                                <h3 class="historia-titulo mt-2 font-display text-4xl leading-tight md:text-5xl">The Holly Bush</h3>
+                                <p class="mt-4 leading-relaxed">Escondido en una cuesta de Hampstead. Última ronda.</p>
+                                <!-- PROVISIONAL: la historia del pub (cuándo abrió, quién bebía allí, una anécdota…) -->
+                                <p class="mt-3 leading-relaxed text-tinta/70">Aquí va la historia de The Holly Bush: cuándo abrió, quién bebía allí y alguna anécdota que solo se cuenta en la barra.</p>
+                                <p class="mt-4 font-mano italic text-2xl text-vino">¡last orders!</p>
+                            </div>
+                        </template>
+                    </article>
+                </li>
+            </ol>
+
+            <!-- La historia de cada pub: una ventana (dialog) que se rellena con el <template> de cada parada -->
+            <dialog id="historia" class="historia papel-antiguo" data-lenis-prevent>
+                <div class="historia-cuerpo"></div>
+                <button class="historia-cerrar" type="button">
+                    <span class="sr-only">Cerrar la historia</span>
+                    <span aria-hidden="true">✕</span>
+                </button>
+            </dialog>
         </section>
+
+        <!-- ================= FIN 2 · LA NOCHE (Michela) ================= -->
 
       
         <section id="last-orders" class="min-h-svh">
