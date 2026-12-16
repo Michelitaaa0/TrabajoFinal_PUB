@@ -267,6 +267,13 @@
         object-fit: contain;
         filter: sepia(0.85) saturate(0.75) contrast(1.05);  /* como una foto antigua */
     }
+    /* Fotos antiguas reales: llenan la postal */
+    .postal-foto-real img {
+        padding: 0.7rem 0.7rem 0;
+        object-fit: cover;
+    }
+    .postal-foto-color img { filter: none; }   /* The Churchill Arms se queda en color */
+
     .postal-foto figcaption {
         padding: 0.5rem 0.75rem 0.65rem;
         text-align: center;
