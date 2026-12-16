@@ -10,9 +10,10 @@
     .inicio {
         background:
             var(--grano),
+            linear-gradient(rgb(25 4 10 / 0.32), rgb(25 4 10 / 0.32)),        /* un velo oscuro: la textura aclaraba demasiado */
             url(../img/papel-carton.webp) center top / 1100px auto repeat,   /* textura de cartón, como la caja */
             radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--color-vino) 80%, var(--color-laton)) 0%, var(--color-vino) 55%, color-mix(in srgb, var(--color-vino) 60%, black) 100%);
-        background-blend-mode: normal, soft-light, normal;
+        background-blend-mode: normal, normal, soft-light, normal;
     }
     /* Con animaciones: la sección mide 3 pantallas y la escena se queda pegada
        arriba (sticky) mientras la caja se abre. Ver el comentario en inicio.js. */
