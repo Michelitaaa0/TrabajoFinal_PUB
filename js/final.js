@@ -6,6 +6,17 @@
      en abanico y se dan la vuelta. Al final, el precio y el botón.
    ========================================================= */
 
+/* ---------- LA CAMPANA SE PUEDE TOCAR: se balancea otra vez (sin sonido) ---------- */
+const campanaBoton = document.querySelector(".campana-boton");
+if (campanaBoton) {
+    campanaBoton.addEventListener("click", function () {
+        const campana = campanaBoton.querySelector(".campana-ilustracion");
+        campana.style.animation = "none";
+        void campana.offsetWidth; // reinicia la animación
+        campana.style.animation = "balancear 0.9s ease-in-out 3";
+    });
+}
+
 if (!movimientoReducido) {
     /* ---------- 1 · LAST ORDERS: ding, ding, ding ---------- */
     ScrollTrigger.create({
@@ -13,7 +24,8 @@ if (!movimientoReducido) {
         start: "top 60%",
         end: "bottom top",
         toggleClass: { targets: "#last-orders", className: "sonando" }
-        // al volver a entrar, la clase se pone otra vez y la campana vuelve a sonar
+        // al volver a entrar, la clase se pone otra vez y la campana vuelve a balancearse
+        // (sin sonido)
     });
 
     /* ---------- 2 · LA BARAJA: del dorso a la fachada (pin + scrub) ---------- */

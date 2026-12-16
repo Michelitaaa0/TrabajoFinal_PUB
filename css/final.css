@@ -26,6 +26,10 @@
         to   { opacity: 0.75; scale: 1; }
     }
 
+    /* El botón de la campana: sin estilo de botón, con manita */
+    .campana-boton { cursor: pointer; background: none; border: 0; padding: 0; }
+    .campana-boton:focus-visible { outline: 2px solid var(--color-vino); outline-offset: 6px; border-radius: 0.5rem; }
+
     /* La campana ilustrada: gira desde la argola de arriba, donde cuelga */
     .campana-ilustracion {
         width: clamp(6rem, 16vw, 10rem);
