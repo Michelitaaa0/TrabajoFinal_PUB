@@ -65,7 +65,6 @@
         rotate: var(--r);
         opacity: 0.85;
     }
-    /* El dado: cara del 5, con un poco de volumen (luz arriba a la izquierda) */
     .dado {
         --punto: radial-gradient(circle, var(--color-vino) 0 45%, transparent 52%);
         width: 1.9rem;
@@ -101,13 +100,12 @@
     }
 
     /* La caja en 3D */
-    /* El visor es más grande que su hueco: al girar la caja no se corta por los bordes */
     .inicio-modelo model-viewer {
         position: absolute;
         inset: -35% -6%;
         width: auto;
         height: auto;
-        outline: none; /* sin el recuadro azul al pulsar */
+        outline: none;
         background: transparent;
         --poster-color: transparent;
     }
