@@ -386,9 +386,9 @@
         border-bottom: 1px solid color-mix(in srgb, var(--color-crema) 25%, transparent);
     }
     .pie-mano {
-        font-family: var(--font-carta);
-        font-size: clamp(1.9rem, 7vw, 2.8rem);
-        line-height: 1.6;                   /* la letra tiene rizos largos: necesita aire */
+        font-family: var(--font-caligrafia);  /* PRUEBA: Locked Whisper Script (la frase no lleva acentos) */
+        font-size: clamp(2.2rem, 8vw, 3.4rem);
+        line-height: 1.25;
         color: var(--color-tiza);
     }
     .pie-texto {
