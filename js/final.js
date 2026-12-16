@@ -62,7 +62,7 @@ if (!movimientoReducido) {
     /* ---------- 3 · LA CAJA SE CIERRA (scrub) ---------- */
     const visorFinal = document.querySelector("#visor-caja-final");
     if (visorFinal) {
-        const cierre = { t: 0 }; // 0 = abierta, 1 = cerrada
+        const cierre = { t: 0 };
 
         function moverCajaFinal() {
             if (!visorFinal.loaded) return;
