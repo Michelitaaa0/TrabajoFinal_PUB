@@ -1,1 +1,108 @@
-/* final.css · Pilar: este archivo lo rellenas tu */
+
+
+@layer components {
+  
+    .last-orders { position: relative; overflow: clip; }
+    .sello-last {
+        position: absolute;
+        top: 12%;
+        right: 8%;
+        width: clamp(9rem, 22vw, 15rem);
+        rotate: 14deg;
+        color: var(--color-vino);
+        opacity: 0.75;
+    }
+    .sello-last .sello { position: static; width: 100%; rotate: none; color: inherit; opacity: 1; }
+  
+    .anim .sello-last { opacity: 0; }
+    .sonando .sello-last { animation: estampar 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 1.6s both; }
+    @keyframes estampar {
+        from { opacity: 0; scale: 1.8; }
+        to   { opacity: 0.75; scale: 1; }
+    }
+
+    .campana {
+        width: clamp(5rem, 14vw, 8rem);
+        overflow: visible;
+    }
+    .campana path,
+    .campana circle {
+        fill: none;
+        stroke: var(--color-vino);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .campana-cuerpo path:nth-child(2) { fill: var(--color-laton); }
+    .campana-cuerpo circle { fill: var(--color-vino); }
+   
+    .campana-cuerpo {
+        transform-box: view-box;
+        transform-origin: 60px 14px; 
+    }
+
+    .last-titulo [aria-hidden] {
+        display: inline-block;
+        transform-origin: 50% 0;
+    }
+
+    .anim .last-titulo [aria-hidden] { opacity: 0; translate: 0 -1.2em; }
+    .anim .last-ding { opacity: 0; }
+
+   
+    .sonando .campana-cuerpo { animation: balancear 0.9s ease-in-out 3; }
+    .sonando .last-titulo [aria-hidden] { animation: caer 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+    .sonando .last-ding { animation: aparecer 0.6s ease-out 1.4s both; }
+
+    .last-titulo [aria-hidden]:nth-child(1)  { animation-delay: 0.30s; }
+    .last-titulo [aria-hidden]:nth-child(2)  { animation-delay: 0.36s; }
+    .last-titulo [aria-hidden]:nth-child(3)  { animation-delay: 0.42s; }
+    .last-titulo [aria-hidden]:nth-child(4)  { animation-delay: 0.48s; }
+    .last-titulo [aria-hidden]:nth-child(5)  { animation-delay: 0.62s; }
+    .last-titulo [aria-hidden]:nth-child(6)  { animation-delay: 0.68s; }
+    .last-titulo [aria-hidden]:nth-child(7)  { animation-delay: 0.74s; }
+    .last-titulo [aria-hidden]:nth-child(8)  { animation-delay: 0.80s; }
+    .last-titulo [aria-hidden]:nth-child(9)  { animation-delay: 0.86s; }
+    .last-titulo [aria-hidden]:nth-child(10) { animation-delay: 0.92s; }
+    .last-titulo [aria-hidden]:nth-child(11) { animation-delay: 1.10s; }
+
+    @keyframes balancear {
+        0%, 100% { rotate: 0deg; }
+        25%      { rotate: 16deg; }
+        75%      { rotate: -16deg; }
+    }
+    @keyframes caer {
+        from { opacity: 0; translate: 0 -1.2em; rotate: -8deg; }
+        to   { opacity: 1; translate: 0 0; rotate: 0deg; }
+    }
+    @keyframes aparecer {
+        from { opacity: 0; translate: 0 0.5em; }
+        to   { opacity: 1; translate: 0 0; }
+    }
+
+
+  
+    .baraja-abanico {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+    .baraja-abanico .carta { --ancho-carta: clamp(7.5rem, 26vw, 12rem); }
+
+
+   
+    .anim .baraja-abanico {
+        position: relative;
+        display: block;
+        width: min(100%, 40rem);
+        height: clamp(15rem, 45vw, 22rem);
+    }
+    .anim .baraja-abanico .carta-volteable {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+    }
+    .anim .baraja-texto > * { will-change: transform, opacity; }
+}
