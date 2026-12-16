@@ -1,1 +1,296 @@
-/* noche.css · mi archivo */
+/* =========================================================
+   noche.css · 2 · LA NOCHE · rama seccion-noche · Michela
+   Va en la capa "components" (el orden de capas está en styles.css).
+   ========================================================= */
+
+@layer components {
+    /* =====================================================
+       2 · LA NOCHE · 13 PUBS  (rama seccion-noche · Michela)
+       ===================================================== */
+    .noche {
+        background: var(--color-noche);
+        overflow-x: clip; /* las cartas entran desde los lados */
+    }
+
+    /* El cielo ocupa una pantalla y se queda fijo detrás de las paradas.
+       Con GSAP lo fija el pin; sin animaciones, position: sticky. */
+    .cielo {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: clip;
+    }
+    .anim .cielo { position: relative; }
+
+    /* Las paradas pasan POR ENCIMA del cielo. (No uso ".cielo + .noche-intro":
+       al fijar el cielo, GSAP lo mete dentro de otro div y ya no serían hermanos.) */
+    .noche-intro { margin-top: -100svh; }
+
+    .cielo-capa {
+        position: absolute;
+        inset: 0;
+    }
+    /* Provisional: degradados. Para el cielo real de Londres, desenfocado:
+       background: url(../img/cielo-tarde.webp) center / cover; filter: blur(6px); */
+    /* Tonos apagados, como una postal antigua */
+    .cielo-tarde      { background: linear-gradient(#6d7a90 0%, #a99a96 40%, #d2ad86 75%, #e6cc9e 100%); }
+    .cielo-anochecer  { background: linear-gradient(#262a42 0%, #4f4559 45%, #8a6a66 80%, #b98d6e 100%); opacity: 0; }
+    .cielo-medianoche { background: linear-gradient(#05071c 0%, var(--color-noche) 55%, #1d2150 100%); opacity: 0; }
+    .cielo-estrellas {
+        position: absolute;
+        inset: 0 0 35% 0;
+        background:
+            radial-gradient(1px 1px at 12% 20%, #fff 50%, transparent),
+            radial-gradient(1px 1px at 32% 8%, #fff 50%, transparent),
+            radial-gradient(1.5px 1.5px at 48% 30%, #fff 50%, transparent),
+            radial-gradient(1px 1px at 63% 14%, #fff 50%, transparent),
+            radial-gradient(1px 1px at 78% 36%, #fff 50%, transparent),
+            radial-gradient(1.5px 1.5px at 90% 10%, #fff 50%, transparent),
+            radial-gradient(1px 1px at 22% 44%, #fff 50%, transparent),
+            radial-gradient(1px 1px at 70% 52%, #fff 50%, transparent);
+        opacity: 0;
+    }
+    .cielo-luna {
+        position: absolute;
+        aspect-ratio: 1;
+        border-radius: 50%;
+    }
+    .cielo-luna {
+        top: 12%;
+        left: 72%;
+        width: clamp(3rem, 7vw, 4.5rem);
+        background: radial-gradient(circle at 35% 35%, #fffbe8, #e9dfb8);
+        box-shadow: 0 0 3rem rgb(255 245 200 / 0.35);
+        opacity: 0;
+    }
+    .cielo-ciudad {
+        position: absolute;
+        inset: auto 0 0 0;
+        width: 100%;
+        height: 24%;
+        fill: #1a1512;
+    }
+
+    /* Marcador: la hora y las pintas */
+    .marcador {
+        position: absolute;
+        right: 1.25rem;
+        bottom: 4.25rem; /* encima del reloj */
+        z-index: 2;
+        display: grid;
+        justify-items: end;
+        gap: 0.5rem;
+        color: var(--color-crema);
+    }
+    .pintas {
+        display: flex;
+        gap: 4px;
+    }
+    .pinta {
+        width: 9px;
+        height: 15px;
+        border: 1px solid color-mix(in srgb, var(--color-crema) 60%, transparent);
+        border-radius: 1px 1px 3px 3px;
+        background: linear-gradient(var(--color-tiza), var(--color-laton)) bottom / 100% 0% no-repeat;
+        transition: background-size 0.4s ease;
+    }
+    .pinta.llena { background-size: 100% 100%; }
+
+    .noche-intro h2,
+    .parada-texto { text-shadow: 0 2px 1.5rem rgb(0 0 0 / 0.45); }
+
+    .parada-carta .carta { --ancho-carta: clamp(11rem, 55vw, 16rem); }
+    .parada-texto {
+        padding: 1.5rem;
+        border-radius: 1rem;
+        background: color-mix(in srgb, var(--color-tinta) 35%, transparent);
+        backdrop-filter: blur(6px);
+    }
+
+
+    /* Las paradas pasan por encima del cielo, pero dejan clicar la ruta que hay debajo */
+    .paradas { pointer-events: none; }
+    .parada-carta,
+    .parada-texto { pointer-events: auto; }
+
+    /* La ruta: panel fijo con las 13 paradas (solo en pantallas grandes) */
+    .ruta {
+        display: none;
+        position: absolute;
+        top: 6rem;
+        right: 2rem;
+        z-index: 2;
+        width: 17rem;
+        padding: 1.25rem 1.25rem 1rem;
+        border: 1px solid color-mix(in srgb, var(--color-laton) 55%, transparent);
+        border-radius: 0.9rem;
+        background: color-mix(in srgb, var(--color-vino) 55%, transparent);
+        backdrop-filter: blur(8px);
+        color: var(--color-crema);
+    }
+    @media (min-width: 80rem) {
+        .ruta { display: block; }
+    }
+    .ruta-titulo {
+        margin-bottom: 0.6rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--color-tiza);
+    }
+    .ruta a {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        padding: 0.18rem 0;
+        opacity: 0.55;
+        transition: opacity 0.3s, color 0.3s;
+    }
+    .ruta time {
+        width: 2.6rem;
+        font-size: 0.7rem;
+        font-variant-numeric: tabular-nums;
+    }
+    .ruta-nombre {
+        flex: 1;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .ruta-carta {
+        font-size: 0.7rem;
+        color: var(--color-tiza);
+    }
+    .ruta-parada.hecha a { opacity: 0.85; }
+    .ruta-parada.actual a {
+        opacity: 1;
+        color: var(--color-tiza);
+    }
+    .ruta-parada.actual .ruta-nombre { font-style: italic; }
+    .ruta a:hover,
+    .ruta a:focus-visible { opacity: 1; color: var(--color-tiza); }
+
+    /* El reloj de la noche: 18:00 ———●——— 00:00 */
+    .reloj {
+        position: absolute;
+        inset: auto 1.25rem 1.25rem;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        color: var(--color-crema);
+    }
+    .reloj-linea {
+        position: relative;
+        flex: 1;
+        height: 1px;
+        background: color-mix(in srgb, var(--color-crema) 35%, transparent);
+    }
+    .reloj-punto {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background: var(--color-tiza);
+        box-shadow: 0 0 0.8rem var(--color-tiza);
+        translate: -50% -50%;
+    }
+
+    /* Matasellos de correos (SVG): cada parada lleva el suyo */
+    .parada-carta { position: relative; }
+    .sello {
+        position: absolute;
+        right: -4.5rem;
+        top: -1.5rem;
+        width: 11rem;
+        rotate: -12deg;
+        color: var(--color-tiza);
+        opacity: 0.9;
+        pointer-events: none;
+    }
+    .parada:nth-child(even) .sello { right: auto; left: -4.5rem; rotate: 10deg; }
+    /* En móvil, el matasellos más pequeño y más pegado a la carta */
+    @media (max-width: 47.99rem) {
+        .sello { width: 7.5rem; right: -2.5rem; top: -1.25rem; }
+        .parada:nth-child(even) .sello { left: -2.5rem; }
+    }
+    .sello-aro,
+    .sello-ondas {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+    }
+    .sello-aro:nth-of-type(2) { stroke-width: 1; }
+    .sello-texto {
+        fill: currentColor;
+        font-family: var(--font-versalitas);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+    }
+    .sello-centro {
+        fill: currentColor;
+        font-family: var(--font-versalitas);
+        font-size: 22px;
+    }
+
+    /* La historia de cada pub: una ventana (dialog) */
+    .historia {
+        width: min(100% - 2rem, 56rem);
+        max-height: min(100% - 2rem, 44rem);
+        margin: auto;
+        padding: 0;
+        border: 0;
+        border-radius: 1.25rem;
+        background: var(--color-papel);
+        color: var(--color-tinta);
+        overscroll-behavior: contain;
+    }
+    .historia::backdrop {
+        background: color-mix(in srgb, var(--color-noche) 75%, transparent);
+        backdrop-filter: blur(4px);
+    }
+    .historia[open] { animation: historia-entra 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+
+    .historia-cuerpo {
+        display: grid;
+        gap: 2rem;
+        justify-items: center;
+        padding: 3.5rem 1.5rem 2rem;
+    }
+    @media (min-width: 48rem) {
+        .historia-cuerpo {
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            justify-items: start;
+            padding: 3rem;
+        }
+    }
+    .historia-ilustracion img {
+        width: min(100%, 24rem);
+        max-height: 55svh;
+        object-fit: contain;
+    }
+    .historia-cerrar {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        color: var(--color-vino);
+        transition: background-color 0.2s;
+    }
+    .historia-cerrar:hover,
+    .historia-cerrar:focus-visible { background: color-mix(in srgb, var(--color-vino) 12%, transparent); }
+
+    @keyframes historia-entra {
+        from { opacity: 0; translate: 0 2rem; scale: 0.96; }
+        to   { opacity: 1; translate: 0 0; scale: 1; }
+    }
+}
