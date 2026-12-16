@@ -248,39 +248,29 @@
         position: absolute;   /* mide lo mismo que el dorso (la foto no estira la postal) */
         inset: 0;
         transform: rotateY(180deg);
-        padding: 0.8rem;
     }
+    /* Foto en blanco y negro con un borde fino de papel */
     .postal-foto {
-        position: relative;
-        display: flex;
-        flex-direction: column;
         height: 100%;
         margin: 0;
-        background: radial-gradient(ellipse at 50% 40%, #E9DCC0, #C9B48E);
-        box-shadow: inset 0 0 3rem rgb(60 40 20 / 0.45);   /* esquinas gastadas */
+        padding: 0.45rem;
+        background: #EFE6D2;
+        box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 0.35);
     }
     .postal-foto img {
-        flex: 1;
-        min-height: 0;
+        display: block;
         width: 100%;
-        padding: 1rem 1rem 0;
-        object-fit: contain;
-        filter: sepia(0.85) saturate(0.75) contrast(1.05);  /* como una foto antigua */
-    }
-    /* Fotos antiguas reales: llenan la postal */
-    .postal-foto-real img {
-        padding: 0.7rem 0.7rem 0;
+        height: 100%;
         object-fit: cover;
+        object-position: center 40%;
+        filter: grayscale(1) contrast(1.1) brightness(1.02);
     }
-    .postal-foto-color img { filter: none; }   /* The Churchill Arms se queda en color */
-
     .postal-foto figcaption {
-        padding: 0.5rem 0.75rem 0.65rem;
-        text-align: center;
-        font-family: var(--font-display);
-        font-style: italic;
-        font-size: 1.05rem;
-        color: var(--color-tinta);
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
     }
 
     /* El botón para darle la vuelta */
