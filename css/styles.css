@@ -140,14 +140,19 @@
         color: var(--color-crema);
     }
     .logo {
-        font-family: var(--font-display);
+        font-family: "IM Fell English", Georgia, serif;   /* el logo siempre en IM Fell */
         font-size: 1.3rem;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--color-crema);
         white-space: nowrap;
     }
-    .logo-pocket { color: var(--color-tiza); }
+    .logo-pocket em {   /* como en el pie: "in a" en cursiva y dorado */
+        font-style: italic;
+        text-transform: none;
+        letter-spacing: 0.02em;
+        color: var(--color-tiza);
+    }
 
     /* ---------- COMÚN · Menú (desplegable en móvil) ---------- */
     .menu {
@@ -178,9 +183,8 @@
         align-items: center;
         gap: 0.45rem;
         font-family: var(--font-menu);
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.14em;
+        font-size: 0.85rem;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
         color: var(--color-crema);
         transition: color 0.2s;
@@ -442,7 +446,7 @@
     .pie-columna a {
         width: fit-content;
         font-family: var(--font-menu);
-        font-size: 0.72rem;
+        font-size: 0.85rem;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         text-decoration: underline;
