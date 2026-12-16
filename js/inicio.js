@@ -43,13 +43,16 @@ function sonarCampanilla() {
     });
 }
 
-campanilla.addEventListener("click", function () {
-    sonarCampanilla();
-    campanilla.classList.remove("sonando");
-    void campanilla.offsetWidth; // reinicia la animación CSS si se pulsa otra vez
-    campanilla.classList.add("sonando");
-    irA("#noche"); // función de main.js
-});
+// "if": si el botón no está en el HTML, el resto de la sección sigue funcionando
+if (campanilla) {
+    campanilla.addEventListener("click", function () {
+        sonarCampanilla();
+        campanilla.classList.remove("sonando");
+        void campanilla.offsetWidth; // reinicia la animación CSS si se pulsa otra vez
+        campanilla.classList.add("sonando");
+        irA("#noche"); // función de main.js
+    });
+}
 
 /* ---------- 3 · LA CAJA SE GIRA ARRASTRANDO (camera-controls en el HTML) ---------- */
 if (!movimientoReducido) {
@@ -66,14 +69,17 @@ if (!movimientoReducido) {
         .from(".inicio-modelo", { opacity: 0, scale: 0.85, duration: 1.2 }, 0.3)
         .from(".decoracion > *", { autoAlpha: 0, scale: 0.6, stagger: 0.08, ease: "back.out(1.7)" }, 0.6);
 
-    /* ---------- 5 · LA CAJA SE ABRE (sticky + scrub) ---------- */
+    /* ---------- 5 · LA CAJA SE ABRE (sticky + scrub) ----------
+       GSAP no sabe mover la cámara de model-viewer ni su animación,
+       pero sí sabe animar números: animamos este objeto y se los pasamos. */
     const caja = { abrir: 0, giro: -20, altura: 60, distancia: 80 }; // igual que camera-orbit en el HTML
 
     function moverCaja() {
         // hasta que no carga el modelo, no movemos nada
         if (!visorCaja.loaded) return;
         visorCaja.cameraOrbit = caja.giro + "deg " + caja.altura + "deg " + caja.distancia + "%";
-        // 0 = cerrada, 1 = abierta
+        // La animación "abrir" del .glb: 0 = cerrada, 1 = abierta.
+        // (entre 0.001 y 0.999: justo en el final, model-viewer vuelve al principio)
         visorCaja.currentTime = gsap.utils.clamp(0.001, 0.999, caja.abrir) * (visorCaja.duration || 1);
     }
 
@@ -88,7 +94,11 @@ if (!movimientoReducido) {
         }, 0);
     });
 
-    // sin pin: la escena se queda fija con sticky (inicio.css), aquí solo el scrub
+    // OJO: aquí NO usamos pin. Para fijar, GSAP mete la sección en otro <div>
+    // (y la saca y la vuelve a meter en cada refresh), y model-viewer pierde la
+    // animación de la tapa. Así que la escena se queda fija con position: sticky
+    // (ver .inicio en styles.css) y ScrollTrigger solo hace el scrub.
+    // El pin + scrub "de verdad" está en la noche (noche.js) y en la baraja (final.js).
     const abrirCaja = gsap.timeline({
         scrollTrigger: {
             trigger: "#inicio",
