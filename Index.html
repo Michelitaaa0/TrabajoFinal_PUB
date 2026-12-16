@@ -698,16 +698,96 @@
             </dialog>
         </section>
 
-        <!-- ================= FIN 2 · LA NOCHE (Michela) ================= -->
-
-      
-        <section id="last-orders" class="min-h-svh">
-           
+    
+        <section id="last-orders" class="last-orders papel-antiguo flex min-h-svh flex-col items-center justify-center bg-papel px-6 py-24 text-center text-vino" aria-labelledby="last-titulo">
+            <!-- PROVISIONAL: la campana. Con la ilustración de Pilar, un <img class="campana-ilustracion">
+                 y la animación balancear se le pone a esa imagen (ver styles.css) -->
+            <div class="sello-last" aria-hidden="true">
+                <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
+                            <defs><path id="sello-curva-99" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
+                            <circle cx="60" cy="60" r="52" class="sello-aro"/>
+                            <circle cx="60" cy="60" r="34" class="sello-aro"/>
+                            <text class="sello-texto"><textPath href="#sello-curva-99" startOffset="50%" text-anchor="middle">LAST ORDERS · LONDON</textPath></text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">23:45</text>
+                            <text x="60" y="100" text-anchor="middle" class="sello-texto">THE HOLLY BUSH</text>
+                            <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                        </svg>
+            </div>
+            <svg class="campana" viewBox="0 0 120 120" aria-hidden="true">
+                <path class="campana-soporte" d="M20 14h80" />
+                <g class="campana-cuerpo">
+                    <path d="M60 14v10" />
+                    <path d="M60 24c-20 0-30 16-30 36v18l-8 10h76l-8-10V60c0-20-10-36-30-36Z" />
+                    <circle cx="60" cy="96" r="7" />
+                </g>
+            </svg>
+            <h2 id="last-titulo" class="last-titulo mt-6 font-display text-4xl uppercase tracking-[0.12em] sm:text-7xl sm:tracking-[0.18em] lg:text-8xl">
+                <span aria-hidden="true">L</span><span aria-hidden="true">A</span><span aria-hidden="true">S</span><span aria-hidden="true">T</span>
+                <span aria-hidden="true">O</span><span aria-hidden="true">R</span><span aria-hidden="true">D</span><span aria-hidden="true">E</span><span aria-hidden="true">R</span><span aria-hidden="true">S</span><span aria-hidden="true">!</span>
+                <span class="sr-only">Last orders!</span>
+            </h2>
+            <p class="last-ding mt-6 font-caligrafia text-5xl text-laton md:text-6xl">ding, ding, ding</p>
+            <p class="mt-6 max-w-md text-tinta/80">Suena la campana del pub. Pero la noche no se acaba: se queda en tu bolsillo.</p>
         </section>
 
         
-        <section id="baraja" class="min-h-svh">
-            
+        <section id="baraja" class="baraja papel-antiguo bg-papel text-vino" aria-labelledby="baraja-titulo">
+            <div class="baraja-escena relative flex min-h-svh flex-col items-center justify-center gap-10 overflow-clip px-6 py-24 lg:flex-row lg:gap-20 lg:px-16">
+
+                <!-- Las cartas: salen boca abajo, se abren en abanico y se dan la vuelta -->
+                <div class="baraja-abanico">
+
+                    <div class="carta-volteable" style="--i: 0">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/a-picas.webp" alt="As de picas: The Prospect of Whitby" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                    </div>
+                    <div class="carta-volteable" style="--i: 1">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/7-diamantes.webp" alt="Siete de diamantes: The Surprise" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                    </div>
+                    <div class="carta-volteable" style="--i: 2">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/joker.webp" alt="Comodín: dos pintas de Guinness" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                    </div>
+                    <div class="carta-volteable" style="--i: 3">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/q-treboles.webp" alt="Reina de tréboles: The Churchill Arms" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                    </div>
+                    <div class="carta-volteable" style="--i: 4">
+                        <div class="carta-giro">
+                            <div class="carta carta-dorso" aria-hidden="true"></div>
+                            <div class="carta carta--foto carta-frente">
+                            <img src="img/cartas/k.webp" alt="Rey de corazones: The Holly Bush" width="489" height="733" loading="lazy">
+                        </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="baraja-texto max-w-sm text-center lg:text-left">
+                    <p class="text-xs uppercase tracking-[0.3em] text-laton">La baraja</p>
+                    <h2 id="baraja-titulo" class="mt-3 font-display text-4xl leading-tight md:text-5xl">Del dorso a la fachada</h2>
+                    <p class="mt-4 text-tinta/80">Una baraja completa con 13 pubs dibujados a mano, en una caja mate con letras doradas.</p>
+                    <p id="encargar" class="baraja-precio mt-6 font-display text-5xl">€&nbsp;—</p>
+                    <a class="boton boton--vino mt-6" href="mailto:contact@pillartss.com?subject=Pub%20Crawl%20in%20a%20Pocket">Encargar la baraja</a>
+                    <p class="mt-7 font-caligrafia text-4xl text-laton">cabe en el bolsillo, palabra</p>
+                </div>
+            </div>
         </section>
         
     </main>
