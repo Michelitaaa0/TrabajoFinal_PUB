@@ -1,0 +1,300 @@
+/* Mismo orden que Tailwind. Sin esta línea, nuestras capas
+   se declararían antes que las suyas y su "base" nos pisaría. */
+@layer theme, base, components, utilities;
+
+
+/* ================= TIPOGRAFÍAS PROPIAS (carpeta fonts/) =================
+   Locked Whisper: versión DEMO, solo uso personal/no comercial. */
+@font-face {
+    font-family: "IM Fell English";
+    src: url(../fonts/im-fell-english.woff2) format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "IM Fell English";
+    src: url(../fonts/im-fell-english-italic.woff2) format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "IM Fell English SC";
+    src: url(../fonts/im-fell-english-sc.woff2) format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Locked Whisper Script";
+    src: url(../fonts/locked-whisper-script.woff2) format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Locked Whisper Serif";
+    src: url(../fonts/locked-whisper-serif-italic.woff2) format("woff2");
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Locked Whisper Serif";
+    src: url(../fonts/locked-whisper-serif.woff2) format("woff2");
+    font-display: swap;
+}
+
+
+
+@layer base {
+    html {
+        scroll-padding-top: 4rem; 
+    }
+
+    
+    body {
+        overflow-x: clip;
+    }
+
+    ::selection {
+        background: var(--color-tiza);
+        color: var(--color-vino);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--color-tiza);
+        outline-offset: 4px;
+        border-radius: 4px;
+    }
+}
+
+
+
+@layer components {
+    :root {
+        --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .papel-antiguo {
+        background:
+            var(--grano),
+            radial-gradient(ellipse at 50% 45%, transparent 50%, rgb(110 75 35 / 0.22) 100%),
+            var(--color-papel);
+    }
+
+   
+    .saltar {
+        position: absolute;
+        left: 1rem;
+        top: -4rem;
+        z-index: 100;
+        padding: 0.6rem 1rem;
+        background: var(--color-tiza);
+        color: var(--color-vino);
+        border-radius: 999px;
+    }
+    .saltar:focus { top: 1rem; }
+
+    
+    .cabecera {
+        background: color-mix(in srgb, var(--color-vino) 82%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid color-mix(in srgb, var(--color-laton) 35%, transparent);
+    }
+
+    
+    .menu {
+        display: none;
+    }
+    .menu.abierto {
+        display: block;
+        position: fixed;
+        inset: 4rem 0 auto 0;
+        padding: 2rem 1.5rem 2.5rem;
+        background: var(--color-vino);
+        border-bottom: 1px solid var(--color-laton);
+        font-size: 1.25rem;
+    }
+    @media (min-width: 48rem) {
+        .menu,
+        .menu.abierto {
+            display: block;
+            position: static;
+            padding: 0;
+            background: none;
+            border: 0;
+            font-size: 0.95rem;
+        }
+    }
+
+    .menu-enlace {
+        position: relative;
+        transition: color 0.2s;
+    }
+    .menu-enlace::after { 
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 1px;
+        background: var(--color-laton);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+    }
+    .menu-enlace:hover,
+    .menu-enlace:focus-visible { color: var(--color-tiza); }
+    .menu-enlace:hover::after,
+    .menu-enlace:focus-visible::after { transform: scaleX(1); }
+
+    .boton-menu {
+        display: grid;
+        gap: 7px;
+        width: 44px;
+        height: 44px;
+        place-content: center;
+    }
+    .boton-menu-linea {
+        display: block;
+        width: 26px;
+        height: 2px;
+        background: var(--color-crema);
+        transition: transform 0.3s ease;
+    }
+    .boton-menu[aria-expanded="true"] .boton-menu-linea:first-of-type { transform: translateY(4.5px) rotate(45deg); }
+    .boton-menu[aria-expanded="true"] .boton-menu-linea:last-of-type  { transform: translateY(-4.5px) rotate(-45deg); }
+
+    
+    .boton {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        transition: background-color 0.25s, color 0.25s, transform 0.25s;
+    }
+    .boton:hover,
+    .boton:focus-visible { transform: translateY(-2px); }
+
+    .boton--laton {
+        border: 1px solid var(--color-laton);
+        color: var(--color-tiza);
+    }
+    .boton--laton:hover,
+    .boton--laton:focus-visible {
+        background: var(--color-laton);
+        color: var(--color-vino);
+    }
+    .boton--vino {
+        background: var(--color-vino);
+        color: var(--color-crema);
+    }
+    .boton--vino:hover,
+    .boton--vino:focus-visible { background: var(--color-tinta); }
+
+    
+    .carta {
+        --ancho-carta: clamp(9.5rem, 30vw, 13rem);
+        position: relative;
+        width: var(--ancho-carta);
+        aspect-ratio: 2 / 3; 
+        padding: 0.7rem;
+        border-radius: 0.8rem;
+        background: var(--color-papel);
+        color: var(--color-tinta);
+        box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.45);
+    }
+    .carta[data-color="rojo"] { color: var(--color-vino); }
+
+    .carta-indice {
+        position: absolute;
+        top: 0.55rem;
+        left: 0.7rem;
+        display: grid;
+        justify-items: center;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 600;
+        line-height: 1;
+    }
+    .carta-indice span { font-size: 1rem; }
+    .carta-indice--abajo {
+        top: auto;
+        left: auto;
+        right: 0.7rem;
+        bottom: 0.55rem;
+        rotate: 180deg;
+    }
+
+    
+    .carta-ilustracion {
+        position: absolute;
+        inset: 2.6rem 1.3rem;
+        display: grid;
+        place-items: end center;
+        padding: 0.5rem;
+        border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+        border-radius: 0.3rem;
+        background: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, currentColor 6%, transparent) 8px 9px);
+        font-family: var(--font-mano);
+        font-size: 1.1rem;
+        line-height: 1;
+        text-align: center;
+    }
+    .carta-ilustracion img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    
+    .carta--foto {
+        padding: 0;
+        overflow: hidden;
+        background: #fff;
+    }
+    .carta--foto img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    
+    .carta-dorso {
+        border: 0.45rem solid #fff;
+        background: #fff url(../img/dorso.webp) center / cover;
+    }
+
+    
+    .carta-volteable { perspective: 1200px; }
+    .carta-giro {
+        position: relative;
+        transform-style: preserve-3d;
+        transform: rotateY(180deg); /* boca arriba */
+    }
+    .carta-giro .carta {
+        backface-visibility: hidden;
+    }
+    .carta-giro .carta-dorso {
+        position: absolute;
+        inset: 0;
+        width: auto;
+    }
+    .carta-giro .carta-frente { transform: rotateY(180deg); }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
