@@ -3,8 +3,8 @@
    - Pantalla de carga del modelo 3D
    - Intro con timeline al cargar
    - La campanilla: suena y baja hasta el primer pub
-   - Scroll (scrub): la caja se abre, las cartas salen de dentro
-     y aparece "13 pubs, 13 cartas"
+   - Scroll (scrub): la caja se abre, la tapa queda debajo
+     y las cartas salen en abanico hasta el primer plano
    ========================================================= */
 
 const visorCaja = document.querySelector("#visor-caja");
@@ -54,7 +54,7 @@ if (campanilla) {
     });
 }
 
-/* ---------- 3 · LA CAJA SE GIRA ARRASTRANDO (camera-controls en el HTML) ---------- */
+/* ---------- 3 · LA CAJA SE GIRA ARRASTRANDO ---------- */
 if (!movimientoReducido) {
     /* ---------- 4 · INTRO (timeline al cargar) ---------- */
     const intro = gsap.timeline({ defaults: { duration: 0.9, ease: "power3.out" } });
@@ -70,20 +70,18 @@ if (!movimientoReducido) {
         .from(".decoracion > *", { autoAlpha: 0, scale: 0.6, stagger: 0.08, ease: "back.out(1.7)" }, 0.6);
 
     /* ---------- 5 · LA CAJA SE ABRE (sticky + scrub) ----------
-       GSAP no sabe mover la cámara de model-viewer ni su animación,
-       pero sí sabe animar números: animamos este objeto y se los pasamos. */
-    const caja = { abrir: 0, giro: -20, altura: 60, distancia: 80 }; // igual que camera-orbit en el HTML
+       GSAP anima estos números y moverCaja() se los pasa a model-viewer */
+    const caja = { abrir: 0, giro: -20, altura: 60, distancia: 136, centro: 0 }; // igual que camera-orbit en el HTML
 
     function moverCaja() {
-        // hasta que no carga el modelo, no movemos nada
         if (!visorCaja.loaded) return;
         visorCaja.cameraOrbit = caja.giro + "deg " + caja.altura + "deg " + caja.distancia + "%";
-        // La animación "abrir" del .glb: 0 = cerrada, 1 = abierta.
-        // (entre 0.001 y 0.999: justo en el final, model-viewer vuelve al principio)
+        visorCaja.cameraTarget = caja.centro + "m auto auto";
+        // animación "abrir" del .glb: 0 = cerrada, 1 = abierta
         visorCaja.currentTime = gsap.utils.clamp(0.001, 0.999, caja.abrir) * (visorCaja.duration || 1);
     }
 
-    // play() y pause() con un poco de espera, si no a veces la tapa no se mueve
+    // al cargar, se prepara la animación para moverla con el scroll
     visorCaja.addEventListener("load", function () {
         setTimeout(function () {
             visorCaja.play();
@@ -94,11 +92,19 @@ if (!movimientoReducido) {
         }, 0);
     });
 
-    // OJO: aquí NO usamos pin. Para fijar, GSAP mete la sección en otro <div>
-    // (y la saca y la vuelve a meter en cada refresh), y model-viewer pierde la
-    // animación de la tapa. Así que la escena se queda fija con position: sticky
-    // (ver .inicio en styles.css) y ScrollTrigger solo hace el scrub.
-    // El pin + scrub "de verdad" está en la noche (noche.js) y en la baraja (final.js).
+    // las cartas siguen al centro de la caja
+    const puntoCaja = visorCaja.querySelector(".punto-caja");
+    const modelo = document.querySelector(".inicio-modelo");
+    visorCaja.addEventListener("camera-change", function () {
+        const p = puntoCaja.getBoundingClientRect();
+        const m = modelo.getBoundingClientRect();
+        const carta = document.querySelector(".carta-sale");
+        const limite = Math.max(0, m.width / 2 - 2 * hueco() - carta.offsetWidth * 0.7);
+        const x = p.left - (m.left + m.width / 2);
+        gsap.set(".cartas-salen", { x: gsap.utils.clamp(-limite, limite, x) });
+    });
+
+    // sin pin: la escena se queda fija con sticky (inicio.css)
     const abrirCaja = gsap.timeline({
         scrollTrigger: {
             trigger: "#inicio",
@@ -120,9 +126,21 @@ if (!movimientoReducido) {
         return Math.min(window.innerWidth * 0.11, 95);
     };
 
-    // en móvil la cámara se aleja más para que se vea la tapa abierta
+    // la caja baja al centro de la pantalla cuando se va el texto
+    const centrarModelo = function () {
+        const escena = document.querySelector(".inicio-escena");
+        return escena.clientHeight / 2 - (modelo.offsetTop + modelo.offsetHeight / 2);
+    };
+    // tamaño de las cartas en primer plano (menos en móvil)
+    const grande = function () {
+        return window.innerWidth < 768 ? 1.35 : 1.9;
+    };
+    const huecoGrande = function () {
+        return Math.min(window.innerWidth * 0.15, 190);
+    };
+
     const alejarCamara = function () {
-        return window.innerWidth < 768 ? 125 : 82;
+        return window.innerWidth < 768 ? 200 : 125;
     };
 
     abrirCaja
@@ -130,6 +148,7 @@ if (!movimientoReducido) {
         .to(".inicio-texto", { autoAlpha: 0, y: 30, duration: 0.2 }, 0)
         .to(".decoracion", { autoAlpha: 0.3, duration: 0.3 }, 0)
         .to(caja, { abrir: 1, giro: 0, altura: 42, distancia: alejarCamara, ease: "none", duration: 0.5, onUpdate: moverCaja }, 0)
+        .to(".inicio-modelo", { y: centrarModelo, duration: 0.5, ease: "power1.inOut" }, 0)
         // 2. Las cartas salen de dentro, una detrás de otra...
         .fromTo(cartasSalen,
             { y: 30, scale: 0.4, autoAlpha: 0 },
@@ -143,6 +162,15 @@ if (!movimientoReducido) {
             duration: 0.35,
             ease: "power2.inOut"
         })
-        // 4. Y debajo, el texto del mazo
+        // 4. Las cartas vienen a primer plano, delante de la caja
+        .to(cartasSalen, {
+            x: function (i) { return (i - medio) * huecoGrande(); },
+            y: function (i) { return Math.abs(i - medio) * 22; },
+            rotation: function (i) { return (i - medio) * 7; },
+            scale: grande,
+            duration: 0.4,
+            ease: "power2.inOut"
+        })
+        // 5. Y debajo, el texto del mazo
         .to(".inicio-mazo", { autoAlpha: 1, duration: 0.25 }, "-=0.2");
 }
