@@ -1,4 +1,10 @@
-
+/* =========================================================
+   fuentes.js · PROBADOR DE TIPOGRAFÍAS (TEMPORAL)
+   Abre la web con ?fuentes al final de la URL (index.html?fuentes)
+   y aparece un panel para cambiar las tres tipografías en directo.
+   Cuando elijáis, cambiad el @theme del index.html y BORRAD este
+   archivo y su <script>.
+   ========================================================= */
 
 if (new URLSearchParams(location.search).has("fuentes")) {
     const opciones = {
@@ -22,10 +28,10 @@ if (new URLSearchParams(location.search).has("fuentes")) {
         }
     };
 
-    
+    // Estas ya están en la carpeta fonts/ (no se piden a Google)
     const locales = ["IM Fell English", "IM Fell English SC", "Locked Whisper Script", "Locked Whisper Serif"];
 
-    
+    // 1. Cargar todas las fuentes de Google de golpe (solo en modo prueba)
     const familias = [...new Set(Object.values(opciones).flatMap(function (o) { return o.lista; }))]
         .filter(function (f) { return !locales.includes(f); })
         .map(function (f) { return "family=" + f.replace(/ /g, "+"); })
@@ -35,7 +41,7 @@ if (new URLSearchParams(location.search).has("fuentes")) {
     link.href = "https://fonts.googleapis.com/css2?" + familias + "&display=swap";
     document.head.append(link);
 
-    
+    // 2. El panel
     const panel = document.createElement("form");
     panel.className = "probador-fuentes";
     panel.setAttribute("aria-label", "Probador de tipografías");
@@ -53,13 +59,13 @@ if (new URLSearchParams(location.search).has("fuentes")) {
             const reserva = { "--font-display": "serif", "--font-body": "sans-serif", "--font-caligrafia": "cursive", "--font-mano": "cursive" }[variable];
             document.documentElement.style.setProperty(variable, '"' + select.value + '", ' + reserva);
             actualizarCodigo();
-            ScrollTrigger.refresh(); 
+            ScrollTrigger.refresh(); // las alturas cambian con la fuente
         });
         etiqueta.append(select);
         panel.append(etiqueta);
     });
 
-    
+    // 3. Lo que hay que copiar al @theme
     const codigo = document.createElement("output");
     panel.append(codigo);
     function actualizarCodigo() {
@@ -69,7 +75,7 @@ if (new URLSearchParams(location.search).has("fuentes")) {
     }
     actualizarCodigo();
 
-    
+    // Estilos del panel (inline a propósito: es temporal y se borra entero)
     const estilo = document.createElement("style");
     estilo.textContent = `
         .probador-fuentes { position: fixed; left: 1rem; bottom: 1rem; z-index: 999; display: grid; gap: .5rem;
