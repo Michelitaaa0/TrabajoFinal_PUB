@@ -1,10 +1,31 @@
-/* Mismo orden que Tailwind. Sin esta línea, nuestras capas
+/* =========================================================
+   PUB CRAWL IN A POCKET · styles.css
+   CSS propio en capas. Los colores y las tipografías vienen
+   del @theme del index.html (var(--color-vino), var(--font-mano)...).
+
+   Este archivo es el COMÚN (rama main). Cada sección tiene el suyo:
+     css/inicio.css  → 1 Inicio (Diego)
+     css/noche.css   → 2 La noche (Michela)
+     css/final.css   → 3 Last orders + 4 La baraja (Pilar)
+   Así cada una toca solo su archivo y las ramas no se pisan.
+
+   Índice
+   0 · Orden de las capas y tipografías
+   1 · base        → html, enlaces, foco, scroll
+   2 · components  → común (texturas, cabecera, menú, botones, cartas)
+   3 · Movimiento reducido
+   ========================================================= */
+
+/* 0 · Mismo orden que Tailwind. Sin esta línea, nuestras capas
    se declararían antes que las suyas y su "base" nos pisaría. */
 @layer theme, base, components, utilities;
 
 
 /* ================= TIPOGRAFÍAS PROPIAS (carpeta fonts/) =================
-   Locked Whisper: versión DEMO, solo uso personal/no comercial. */
+   IM Fell English: licencia libre (OFL), ver fonts/IM-Fell-OFL.txt.
+   Locked Whisper: versión DEMO, solo uso personal/no comercial. No trae
+   acentos, ñ, ¡ ¿ ni "·": si una palabra los lleva, esas letras salen en
+   la fuente de reserva (Pinyon Script). Úsala para palabras sin acentos. */
 @font-face {
     font-family: "IM Fell English";
     src: url(../fonts/im-fell-english.woff2) format("woff2");
@@ -42,13 +63,14 @@
 }
 
 
-
+/* ================= 1 · BASE ================= */
 @layer base {
     html {
-        scroll-padding-top: 4rem; 
+        scroll-padding-top: 4rem; /* enlaces #seccion sin Lenis: hueco para la cabecera */
     }
 
-    
+    /* Nada se sale por los lados en móvil (las cartas entran desde fuera).
+       clip y no hidden: hidden rompería position: sticky y el pin. */
     body {
         overflow-x: clip;
     }
@@ -67,19 +89,22 @@
 }
 
 
-
+/* ================= 2 · COMPONENTES ================= */
 @layer components {
+
+    /* ---------- COMÚN · Texturas: grano de papel (SVG con ruido, sin imágenes) ---------- */
     :root {
         --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
     .papel-antiguo {
+        /* Cartón/papel reciclado de verdad (img/papel-carton.webp), con los bordes un poco tostados */
         background:
-            var(--grano),
-            radial-gradient(ellipse at 50% 45%, transparent 50%, rgb(110 75 35 / 0.22) 100%),
+            radial-gradient(ellipse at 50% 45%, transparent 60%, rgb(110 75 35 / 0.12) 100%),
+            url(../img/papel-carton.webp) center / cover,
             var(--color-papel);
     }
 
-   
+    /* ---------- COMÚN · Saltar al contenido ---------- */
     .saltar {
         position: absolute;
         left: 1rem;
@@ -92,14 +117,14 @@
     }
     .saltar:focus { top: 1rem; }
 
-    
+    /* ---------- COMÚN · Cabecera ---------- */
     .cabecera {
         background: color-mix(in srgb, var(--color-vino) 82%, transparent);
         backdrop-filter: blur(10px);
         border-bottom: 1px solid color-mix(in srgb, var(--color-laton) 35%, transparent);
     }
 
-    
+    /* ---------- COMÚN · Menú (desplegable en móvil) ---------- */
     .menu {
         display: none;
     }
@@ -128,7 +153,7 @@
         position: relative;
         transition: color 0.2s;
     }
-    .menu-enlace::after { 
+    .menu-enlace::after { /* subrayado de latón que crece */
         content: "";
         position: absolute;
         left: 0;
@@ -162,7 +187,7 @@
     .boton-menu[aria-expanded="true"] .boton-menu-linea:first-of-type { transform: translateY(4.5px) rotate(45deg); }
     .boton-menu[aria-expanded="true"] .boton-menu-linea:last-of-type  { transform: translateY(-4.5px) rotate(-45deg); }
 
-    
+    /* ---------- COMÚN · Botones ---------- */
     .boton {
         display: inline-flex;
         align-items: center;
@@ -194,12 +219,12 @@
     .boton--vino:hover,
     .boton--vino:focus-visible { background: var(--color-tinta); }
 
-    
+    /* ---------- COMÚN · Las cartas ---------- */
     .carta {
         --ancho-carta: clamp(9.5rem, 30vw, 13rem);
         position: relative;
         width: var(--ancho-carta);
-        aspect-ratio: 2 / 3; 
+        aspect-ratio: 2 / 3; /* como las cartas de verdad: 62 × 93 mm */
         padding: 0.7rem;
         border-radius: 0.8rem;
         background: var(--color-papel);
@@ -228,7 +253,7 @@
         rotate: 180deg;
     }
 
-    
+    /* Hueco de la ilustración (provisional: se cambia por un <img>) */
     .carta-ilustracion {
         position: absolute;
         inset: 2.6rem 1.3rem;
@@ -251,7 +276,7 @@
         object-fit: contain;
     }
 
-    
+    /* Carta con la ilustración de Pilar (la carta entera es la imagen) */
     .carta--foto {
         padding: 0;
         overflow: hidden;
@@ -264,13 +289,13 @@
         object-fit: cover;
     }
 
-    
+    /* El dorso: los rombos pintados por Pilar */
     .carta-dorso {
-        border: 0.45rem solid #fff;
-        background: #fff url(../img/dorso.webp) center / cover;
+        background: url(../img/dorso.webp) center / cover;
     }
 
-    
+    /* Cartas que se dan la vuelta (la noche y la baraja).
+       .carta-giro a 180deg = boca arriba; GSAP la pone a 0 (boca abajo) y la gira. */
     .carta-volteable { perspective: 1200px; }
     .carta-giro {
         position: relative;
@@ -290,6 +315,7 @@
 }
 
 
+/* ================= 3 · MOVIMIENTO REDUCIDO ================= */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

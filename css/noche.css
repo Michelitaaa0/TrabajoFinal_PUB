@@ -32,10 +32,11 @@
     }
     /* Provisional: degradados. Para el cielo real de Londres, desenfocado:
        background: url(../img/cielo-tarde.webp) center / cover; filter: blur(6px); */
-    /* Tonos apagados, como una postal antigua */
-    .cielo-tarde      { background: linear-gradient(#6d7a90 0%, #a99a96 40%, #d2ad86 75%, #e6cc9e 100%); }
-    .cielo-anochecer  { background: linear-gradient(#262a42 0%, #4f4559 45%, #8a6a66 80%, #b98d6e 100%); opacity: 0; }
-    .cielo-medianoche { background: linear-gradient(#05071c 0%, var(--color-noche) 55%, #1d2150 100%); opacity: 0; }
+    /* El cielo, pintado como un atardecer sobre tela, en tonos apagados:
+       ocre y arena, luego cobre, y la noche en marrón ciruela */
+    .cielo-tarde      { background: linear-gradient(#6f4636 0%, #9b6a4e 35%, #bf956c 68%, #d9bf98 100%); }
+    .cielo-anochecer  { background: linear-gradient(#3a2428 0%, #6a3a2e 35%, #94593c 68%, #b98763 100%); opacity: 0; }
+    .cielo-medianoche { background: linear-gradient(#141019 0%, #231a24 45%, #3a2626 80%, #4d3328 100%); opacity: 0; }
     .cielo-estrellas {
         position: absolute;
         inset: 0 0 35% 0;
@@ -65,102 +66,354 @@
     }
     .cielo-ciudad {
         position: absolute;
-        inset: auto 0 0 0;
+        left: 50%;
+        bottom: 0;
+        width: max(100%, 46rem); /* en móvil no se queda diminuta: se recorta por los lados */
+        translate: -50% 0;
+    }
+    .cielo-ciudad {
+        /* Difuminada: más suave, un poco desenfocada y desapareciendo por los bordes */
+        opacity: 0.6;
+        filter: blur(0.6px);
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+    }
+    .cielo-ciudad img {
+        display: block;
         width: 100%;
-        height: 24%;
-        fill: #1a1512;
+        height: auto;
+    }
+
+    /* Textura de papel sobre el cielo (la misma de los fondos claros) */
+    .cielo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: url(../img/papel-carton.webp) center / cover;
+        mix-blend-mode: multiply;
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    .cielo-ciudad .ciudad-noche {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
     }
 
     /* Marcador: la hora y las pintas */
     .marcador {
         position: absolute;
-        right: 1.25rem;
-        bottom: 4.25rem; /* encima del reloj */
+        left: 50%;
+        right: auto;
+        bottom: 4.25rem;
+        top: auto;
         z-index: 2;
         display: grid;
-        justify-items: end;
+        justify-items: center;
+        transform: translateX(-50%);
         gap: 0.5rem;
         color: var(--color-crema);
     }
+    .marcador-hora { display: block; }
     .pintas {
         display: flex;
-        gap: 4px;
+        align-items: end;
+        justify-content: center;
+        gap: 2px;
     }
     .pinta {
-        width: 9px;
-        height: 15px;
-        border: 1px solid color-mix(in srgb, var(--color-crema) 60%, transparent);
-        border-radius: 1px 1px 3px 3px;
-        background: linear-gradient(var(--color-tiza), var(--color-laton)) bottom / 100% 0% no-repeat;
-        transition: background-size 0.4s ease;
+        width: clamp(20px, 2.4vw, 34px);
+        height: clamp(60px, 7vw, 104px);
+        background: url("../img/pinta-padrao.png") center bottom / contain no-repeat;
+        opacity: 0.42;
+        filter: brightness(0.72);
+        transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease;
     }
-    .pinta.llena { background-size: 100% 100%; }
-
-    .noche-intro h2,
-    .parada-texto { text-shadow: 0 2px 1.5rem rgb(0 0 0 / 0.45); }
-
-    .parada-carta .carta { --ancho-carta: clamp(11rem, 55vw, 16rem); }
-    .parada-texto {
-        padding: 1.5rem;
-        border-radius: 1rem;
-        background: color-mix(in srgb, var(--color-tinta) 35%, transparent);
-        backdrop-filter: blur(6px);
+    .pinta.llena {
+        background-image: url("../img/pinta-cheia.png");
+        opacity: 1;
+        filter: none;
+        transform: translateY(-2px);
     }
 
+    .noche-intro h2 { text-shadow: 0 2px 1.5rem rgb(0 0 0 / 0.45); }
+
+    .parada-carta .carta { --ancho-carta: clamp(15rem, 72vw, 25rem); } /* las cartas, bien grandes */
+
+    /* =====================================================
+       LA POSTAL: un viajero (H.) hace la ruta y nos escribe desde cada pub.
+       Dorso: el mensaje a mano, el sello y el matasellos.
+       Frente: el pub, como una postal antigua. Se le da la vuelta con el botón
+       o pulsando la postal (noche.js).
+       ===================================================== */
+    .postal {
+        width: min(100%, 38rem);
+        perspective: 1600px;
+        color: var(--color-tinta);
+    }
+    .postal-giro {
+        position: relative;
+        display: grid;               /* las dos caras en la misma celda: misma altura */
+        transform-style: preserve-3d;
+        transition: transform 0.9s cubic-bezier(0.6, 0, 0.3, 1);
+        rotate: -1.5deg;             /* un poco torcida, como dejada sobre la mesa */
+        cursor: pointer;
+    }
+    .parada:nth-child(even) .postal-giro { rotate: 1.5deg; }
+    .postal.volteada .postal-giro { transform: rotateY(180deg); }
+
+    .postal-cara {
+        grid-area: 1 / 1;
+        backface-visibility: hidden;
+        background:
+            linear-gradient(rgb(250 244 230 / 0.8), rgb(250 244 230 / 0.8)),
+            url("../img/papel.webp") center / cover;   /* cartulina clara con un poco de textura */
+        box-shadow: 0 1.4rem 2.5rem rgb(0 0 0 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.08);
+    }
+
+    /* ---------- Dorso ---------- */
+    .postal-dorso {
+        display: grid;
+        align-content: start;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.25rem 1.25rem 1.5rem;
+    }
+    .postal-cabecera {
+        grid-column: 1 / -1;
+        text-align: center;
+        font-family: var(--font-versalitas);
+        font-size: 0.8rem;
+        letter-spacing: 0.45em;
+        text-transform: uppercase;
+        color: var(--color-vino);
+        border-bottom: 1px solid color-mix(in srgb, var(--color-vino) 35%, transparent);
+        padding-bottom: 0.5rem;
+    }
+    .postal-mensaje {
+        font-family: var(--font-carta);
+        font-size: 1.3rem;
+        line-height: 1.3;
+        color: #2E2A4A;              /* tinta de pluma, azul muy oscuro */
+    }
+    .postal-fecha { text-align: right; font-size: 1.15rem; }
+    .postal-pub {
+        margin: 0.2rem 0 0.4rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.7rem, 4vw, 2.2rem);
+        line-height: 1.05;
+        color: var(--color-vino);
+    }
+    .postal-curiosidades li { margin-top: 0.35rem; }
+    .postal-curiosidades li::before { content: "— "; }
+    .postal-pd { margin-top: 0.6rem; }
+    .postal-firma {
+        text-align: right;
+        font-size: 1.7rem;
+        font-weight: 600;
+        rotate: -4deg;
+    }
+
+    .postal-direccion {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 9rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid color-mix(in srgb, var(--color-vino) 35%, transparent);
+    }
+    .postal-sello {
+        position: absolute;
+        top: 0.6rem;
+        right: 0;
+        width: 5.2rem;
+        rotate: 4deg;
+        filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.25));
+    }
+    .postal-sello img { width: 100%; height: auto; }
+    .postal-sello-texto,
+    .postal-sello-valor {
+        position: absolute;
+        font-family: var(--font-versalitas);
+        color: var(--color-vino);
+    }
+    .postal-sello-texto { top: 12%; left: 0; right: 0; text-align: center; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .postal-sello-valor { top: 25%; right: 14%; font-size: 0.6rem; }
+    .postal-matasellos {
+        position: absolute;
+        top: 1.8rem;
+        right: 2.6rem;
+        width: 8.5rem;
+        rotate: -14deg;
+        color: color-mix(in srgb, var(--color-tinta) 75%, transparent);
+        pointer-events: none;
+    }
+    .postal-linea {
+        max-width: 60%;
+        padding: 0.1rem 0.2rem 0;
+        font-family: var(--font-carta);
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #2E2A4A;
+        border-bottom: 1px dotted color-mix(in srgb, var(--color-tinta) 55%, transparent);
+    }
+    .postal-linea:last-child { text-transform: uppercase; letter-spacing: 0.15em; }
+
+    /* Desde tablet: mensaje a la izquierda, dirección y sello a la derecha */
+    @media (min-width: 40rem) {
+        .postal-dorso {
+            grid-template-columns: 1.55fr 1fr;
+            gap: 0 1.5rem;
+            padding: 1.5rem 1.75rem 1.75rem;
+        }
+        .postal-direccion {
+            justify-content: flex-start;
+            padding: 9.5rem 0 0 1.5rem;
+            border-top: 0;
+            border-left: 1px solid color-mix(in srgb, var(--color-vino) 35%, transparent);
+        }
+        .postal-linea { max-width: none; }
+        .postal-matasellos { top: 2.6rem; right: 2.2rem; }
+    }
+
+    /* ---------- Frente: el pub ---------- */
+    .postal-frente {
+        position: absolute;   /* mide lo mismo que el dorso (la foto no estira la postal) */
+        inset: 0;
+        transform: rotateY(180deg);
+        padding: 0.8rem;
+    }
+    .postal-foto {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        margin: 0;
+        background: radial-gradient(ellipse at 50% 40%, #E9DCC0, #C9B48E);
+        box-shadow: inset 0 0 3rem rgb(60 40 20 / 0.45);   /* esquinas gastadas */
+    }
+    .postal-foto img {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        padding: 1rem 1rem 0;
+        object-fit: contain;
+        filter: sepia(0.85) saturate(0.75) contrast(1.05);  /* como una foto antigua */
+    }
+    .postal-foto figcaption {
+        padding: 0.5rem 0.75rem 0.65rem;
+        text-align: center;
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 1.05rem;
+        color: var(--color-tinta);
+    }
+
+    /* El botón para darle la vuelta */
+    .postal-voltear {
+        display: block;
+        margin: 1.1rem auto 0;
+        padding: 0.4rem 1.1rem;
+        border: 1px solid var(--color-laton);
+        border-radius: 999px;
+        font-family: var(--font-versalitas);
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--color-tiza);
+        background: color-mix(in srgb, var(--color-vino) 70%, transparent);
+        transition: background 0.3s, color 0.3s;
+    }
+    .postal-voltear:hover,
+    .postal-voltear:focus-visible { background: var(--color-laton); color: var(--color-vino); }
+
+    @media (prefers-reduced-motion: reduce) {
+        .postal-giro { transition: none; }
+    }
 
     /* Las paradas pasan por encima del cielo, pero dejan clicar la ruta que hay debajo */
     .paradas { pointer-events: none; }
     .parada-carta,
     .parada-texto { pointer-events: auto; }
 
-    /* La ruta: panel fijo con las 13 paradas (solo en pantallas grandes) */
+    /* La ruta: desplegable fijo arriba a la derecha (desde tablet) */
     .ruta {
         display: none;
         position: absolute;
-        top: 6rem;
-        right: 2rem;
+        top: 5.5rem;
+        right: 1.5rem;
         z-index: 2;
-        width: 17rem;
-        padding: 1.25rem 1.25rem 1rem;
+        width: 12.5rem;
         border: 1px solid color-mix(in srgb, var(--color-laton) 55%, transparent);
         border-radius: 0.9rem;
-        background: color-mix(in srgb, var(--color-vino) 55%, transparent);
+        background: color-mix(in srgb, var(--color-vino) 60%, transparent);
         backdrop-filter: blur(8px);
         color: var(--color-crema);
     }
-    @media (min-width: 80rem) {
+    @media (min-width: 48rem) {
         .ruta { display: block; }
     }
+    .ruta-boton {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.65rem 0.9rem;
+        text-align: left;
+        border-radius: 0.9rem;
+    }
     .ruta-titulo {
-        margin-bottom: 0.6rem;
-        font-size: 0.7rem;
+        flex-shrink: 0;
+        font-size: 0.6rem;
         letter-spacing: 0.3em;
         text-transform: uppercase;
         color: var(--color-tiza);
     }
+    .ruta-actual {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 0.82rem;
+    }
+    .ruta-flecha {
+        font-size: 0.7rem;
+        color: var(--color-tiza);
+        transition: rotate 0.3s ease;
+    }
+    .ruta-boton[aria-expanded="true"] .ruta-flecha { rotate: 180deg; }
+    .ruta-boton:hover .ruta-titulo,
+    .ruta-boton:focus-visible .ruta-titulo { color: var(--color-crema); }
+    .ruta ol { padding: 0 0.9rem 0.7rem; }
+
     .ruta a {
         display: flex;
         align-items: baseline;
-        gap: 0.6rem;
-        padding: 0.18rem 0;
+        gap: 0.45rem;
+        padding: 0.08rem 0;
         opacity: 0.55;
         transition: opacity 0.3s, color 0.3s;
     }
     .ruta time {
-        width: 2.6rem;
-        font-size: 0.7rem;
+        width: 2.1rem;
+        font-size: 0.6rem;
         font-variant-numeric: tabular-nums;
     }
     .ruta-nombre {
         flex: 1;
         font-family: var(--font-display);
-        font-size: 1rem;
+        font-size: 0.82rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
     .ruta-carta {
-        font-size: 0.7rem;
+        font-size: 0.6rem;
         color: var(--color-tiza);
     }
     .ruta-parada.hecha a { opacity: 0.85; }
@@ -214,11 +467,9 @@
         opacity: 0.9;
         pointer-events: none;
     }
-    .parada:nth-child(even) .sello { right: auto; left: -4.5rem; rotate: 10deg; }
     /* En móvil, el matasellos más pequeño y más pegado a la carta */
     @media (max-width: 47.99rem) {
         .sello { width: 7.5rem; right: -2.5rem; top: -1.25rem; }
-        .parada:nth-child(even) .sello { left: -2.5rem; }
     }
     .sello-aro,
     .sello-ondas {
@@ -239,58 +490,4 @@
         font-size: 22px;
     }
 
-    /* La historia de cada pub: una ventana (dialog) */
-    .historia {
-        width: min(100% - 2rem, 56rem);
-        max-height: min(100% - 2rem, 44rem);
-        margin: auto;
-        padding: 0;
-        border: 0;
-        border-radius: 1.25rem;
-        background: var(--color-papel);
-        color: var(--color-tinta);
-        overscroll-behavior: contain;
-    }
-    .historia::backdrop {
-        background: color-mix(in srgb, var(--color-noche) 75%, transparent);
-        backdrop-filter: blur(4px);
-    }
-    .historia[open] { animation: historia-entra 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
-
-    .historia-cuerpo {
-        display: grid;
-        gap: 2rem;
-        justify-items: center;
-        padding: 3.5rem 1.5rem 2rem;
-    }
-    @media (min-width: 48rem) {
-        .historia-cuerpo {
-            grid-template-columns: auto 1fr;
-            align-items: center;
-            justify-items: start;
-            padding: 3rem;
-        }
-    }
-    .historia-ilustracion img {
-        width: min(100%, 24rem);
-        max-height: 55svh;
-        object-fit: contain;
-    }
-    .historia-cerrar {
-        position: absolute;
-        top: 0.75rem;
-        right: 0.75rem;
-        width: 2.75rem;
-        height: 2.75rem;
-        border-radius: 50%;
-        color: var(--color-vino);
-        transition: background-color 0.2s;
-    }
-    .historia-cerrar:hover,
-    .historia-cerrar:focus-visible { background: color-mix(in srgb, var(--color-vino) 12%, transparent); }
-
-    @keyframes historia-entra {
-        from { opacity: 0; translate: 0 2rem; scale: 0.96; }
-        to   { opacity: 1; translate: 0 0; scale: 1; }
-    }
 }
