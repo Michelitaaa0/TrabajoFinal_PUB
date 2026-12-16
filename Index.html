@@ -4,14 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pub Crawl in a Pocket · Una noche por Londres, contada con el scroll</title>
-    <link rel="icon" href="data:,">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <meta name="description" content="Una baraja ilustrada de 13 pubs de Londres convertida en una noche de pub crawl. Proyecto final de Maquetación Web, UDIT.">
 
     <!-- Tipografías: IM Fell English y Locked Whisper van en fonts/ (ver styles.css).
-         De Google: Work Sans (texto), Pinyon Script (reserva de la caligrafía) -->
+         De Google: Pinyon Script (reserva de la caligrafía) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Pinyon+Script&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
 
     <!-- 1. Tailwind v4 (Play CDN) -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -19,7 +20,7 @@
     <!-- 2. Sistema de diseño: colores y tipografías con nombre propio -->
     <style type="text/tailwindcss">
         @theme static {
-            --color-vino: #4B2B27;   /* vino apagado, casi marrón */
+            --color-vino: #451620;   /* bordó: el mismo de la tapa de la caja */
             --color-crema: #F1E7D0;  /* papel antigo claro (texto sobre vino) */
             --color-papel: #EBDDBF;  /* papel envejecido (fondos claros) */
             --color-laton: #A8843F;
@@ -27,12 +28,13 @@
             --color-tinta: #3A2A1E;  /* tinta sepia */
             --color-noche: #1D2033;
 
-            --font-display: "IM Fell English", Georgia, serif;
+            --font-display: "Locked Whisper Serif", "IM Fell English", Georgia, serif; /* PRUEBA */
             --font-versalitas: "IM Fell English SC", Georgia, serif;
-            --font-body: "Work Sans", system-ui, sans-serif;
-            --font-mano: "IM Fell English", Georgia, serif;
+            --font-body: "IM Fell English", Georgia, serif;   /* subtítulos y frases: la misma familia que los títulos */
+            --font-menu: "IM Fell English", Georgia, serif;      /* el menú, también en IM Fell */
+            --font-mano: "Locked Whisper Serif", "IM Fell English", Georgia, serif;   /* PRUEBA */
             --font-subtitulo: "Locked Whisper Serif", "IM Fell English", Georgia, serif; /* con la clase italic. Solo mayúsculas: para frases cortas */
-            --font-carta: "Caveat", "Pinyon Script", cursive; /* letra a mano de las postales */
+            --font-carta: "Quick Signature", "Loveletter No 9", cursive; /* letra a mano de las postales */
             --font-caligrafia: "Locked Whisper Script", "Pinyon Script", cursive; /* para palabras sueltas SIN acentos */
         }
     </style>
@@ -54,8 +56,8 @@
     <!-- ================= CABECERA + MENÚ (main · los tres) ================= -->
     <header class="cabecera fixed inset-x-0 top-0 z-50">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-10">
-            <a href="#inicio" class="logo font-display text-lg uppercase tracking-[0.25em] text-crema">
-                Pub Crawl <span class="hidden text-laton sm:inline">in a Pocket</span>
+            <a href="#inicio" class="logo">
+                Pub Crawl <span class="logo-pocket hidden sm:inline"><em>in a</em> Pocket</span>
             </a>
 
             <button id="boton-menu" class="boton-menu md:hidden" type="button" aria-expanded="false" aria-controls="menu">
@@ -70,7 +72,7 @@
                     <li><a class="menu-enlace" href="#noche">La noche</a></li>
                     <li><a class="menu-enlace" href="#last-orders">Last orders</a></li>
                     <li><a class="menu-enlace" href="#baraja">La baraja</a></li>
-                    <li><a class="boton boton--laton" href="#encargar">Encargar</a></li>
+                    <li><a class="menu-enlace menu-encargar" href="#encargar"><svg class="menu-icono" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 5.5h9l-.7 8h-7.6z M5.8 5.5V4.3a2.2 2.2 0 0 1 4.4 0v1.2"/></svg>Encargar</a></li>
                 </ul>
             </nav>
         </div>
@@ -139,10 +141,8 @@
                 <div class="inicio-textos relative z-10 mt-4 w-full max-w-2xl">
                     <div class="inicio-texto">
                         <p class="inicio-antetitulo text-xs uppercase tracking-[0.3em] text-laton">Una baraja ilustrada · 13 pubs de Londres</p>
-                        <p class="inicio-subtitulo mt-3 font-display text-xl italic text-crema/85 md:text-2xl">Una noche por Londres, contada con el scroll</p>
-                        <p class="mt-4 font-mano italic text-xl text-tiza">pulsa la campanilla y empieza la noche ↓</p>
-                        <h2 class="font-display text-4xl leading-tight md:text-6xl">13 pubs, 13 cartas.</h2>
-                        <p class="mx-auto mt-3 max-w-md text-crema/85">Cada carta es la fachada de un pub dibujada a mano. Levanta la primera y empieza la ruta.</p>
+                        <h2 class="mt-3 font-display text-5xl leading-none sm:text-6xl md:text-8xl">13 pubs, 13 cartas.</h2>
+                        <p class="inicio-subtitulo mt-3 font-mano italic text-lg text-tiza md:text-xl">Una noche por Londres, contada con el scroll ↓</p>
                     </div>
                 </div>
             </div>
@@ -226,7 +226,7 @@
 
             <ol class="paradas relative z-10">
 
-                <li id="parada-1" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="18:30">
+                <li id="parada-1" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16" data-hora="18:30">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -248,8 +248,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 1</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Wapping, <time>18:30</time></p>
                                     <h3 class="postal-pub">The Prospect of Whitby</h3>
                                     <p class="postal-texto">Presume de ser la taberna más antigua a orillas del Támesis: abrió hacia 1520 y empezamos la noche junto al río.</p>
@@ -259,32 +260,14 @@
                                     <li>El nombre actual viene de un barco carbonero de Whitby que atracaba a su lado.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: ¡pide junto al río!</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-bigben.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-0" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-0" startOffset="50%" text-anchor="middle">WAPPING</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">18:30</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
-                                <figure class="postal-foto">
-                                    <img src="img/pubs/prospect-of-whitby.webp" alt="" loading="lazy">
+                                <figure class="postal-foto postal-foto-real">
+                                    <img src="img/antiguas/prospect-of-whitby.webp" alt="" loading="lazy">
                                     <figcaption>Recuerdo de Londres · The Prospect of Whitby</figcaption>
                                 </figure>
                             </div>
@@ -292,7 +275,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-2" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="18:55">
+                <li id="parada-2" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16" data-hora="18:55">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -314,8 +297,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 2</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Hammersmith, <time>18:55</time></p>
                                     <h3 class="postal-pub">Blue Anchor</h3>
                                     <p class="postal-texto">Fachada blanca y balcón azul a pocos pasos del puente de Hammersmith, con mesas de madera mirando al agua.</p>
@@ -325,32 +309,14 @@
                                     <li>Sale en la película Sliding Doors, con Gwyneth Paltrow.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: desde 1722</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-puente.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-1" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-1" startOffset="50%" text-anchor="middle">HAMMERSMITH</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">18:55</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
-                                <figure class="postal-foto">
-                                    <img src="img/pubs/blue-anchor.webp" alt="" loading="lazy">
+                                <figure class="postal-foto postal-foto-real">
+                                    <img src="img/antiguas/blue-anchor.webp" alt="" loading="lazy">
                                     <figcaption>Recuerdo de Londres · Blue Anchor</figcaption>
                                 </figure>
                             </div>
@@ -358,7 +324,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-3" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="19:20">
+                <li id="parada-3" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16" data-hora="19:20">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -380,8 +346,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 3</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Soho, <time>19:20</time></p>
                                     <h3 class="postal-pub">The Devonshire</h3>
                                     <p class="postal-texto">Ladrillo rojo, hiedra hasta el tejado y un edificio que es posada desde 1793, a un paso de Piccadilly Circus.</p>
@@ -390,32 +357,14 @@
                                     <li>Llega a servir miles de pintas de Guinness al día: Diageo lo llama el mayor cliente de Guinness del mundo.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: pide una Guinness</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-noria.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-2" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-2" startOffset="50%" text-anchor="middle">SOHO</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">19:20</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
-                                <figure class="postal-foto">
-                                    <img src="img/pubs/devonshire.webp" alt="" loading="lazy">
+                                <figure class="postal-foto postal-foto-real">
+                                    <img src="img/antiguas/devonshire.webp" alt="" loading="lazy">
                                     <figcaption>Recuerdo de Londres · The Devonshire</figcaption>
                                 </figure>
                             </div>
@@ -423,7 +372,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-4" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="19:45">
+                <li id="parada-4" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16" data-hora="19:45">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -445,8 +394,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 4</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Marylebone, <time>19:45</time></p>
                                     <h3 class="postal-pub">Golden Eagle</h3>
                                     <p class="postal-texto">Un pub pequeño de Marylebone Lane, de esos que ya quedan pocos, con puertas rojas y jardineras llenas de flores.</p>
@@ -456,32 +406,14 @@
                                     <li>Marylebone Lane sigue la curva del antiguo río Tyburn, hoy escondido bajo la calle.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: pub familiar tradicional</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-shard.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-3" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-3" startOffset="50%" text-anchor="middle">MARYLEBONE</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">19:45</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
-                                <figure class="postal-foto">
-                                    <img src="img/pubs/golden-eagle.webp" alt="" loading="lazy">
+                                <figure class="postal-foto postal-foto-real">
+                                    <img src="img/antiguas/golden-eagle.webp" alt="" loading="lazy">
                                     <figcaption>Recuerdo de Londres · Golden Eagle</figcaption>
                                 </figure>
                             </div>
@@ -489,7 +421,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-5" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="20:10">
+                <li id="parada-5" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16" data-hora="20:10">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -511,8 +443,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 5</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Londres, <time>20:10</time></p>
                                     <h3 class="postal-pub">Kings Head</h3>
                                     <p class="postal-texto">Una esquina de ladrillo rojo con torreta y ventanales, imposible de no ver desde la calle.</p>
@@ -520,32 +453,14 @@
                                     <li>Curiosidad pendiente: el barrio y la historia de este Kings Head.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: mira la torre</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-bigben.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-4" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-4" startOffset="50%" text-anchor="middle">LONDRES</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">20:10</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
-                                <figure class="postal-foto">
-                                    <img src="img/pubs/kings-head.webp" alt="" loading="lazy">
+                                <figure class="postal-foto postal-foto-real">
+                                    <img src="img/antiguas/kings-head.webp" alt="" loading="lazy">
                                     <figcaption>Recuerdo de Londres · Kings Head</figcaption>
                                 </figure>
                             </div>
@@ -553,7 +468,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-6" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="20:35">
+                <li id="parada-6" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16" data-hora="20:35">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -575,8 +490,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 6</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Chelsea, <time>20:35</time></p>
                                     <h3 class="postal-pub">The Cadogan Arms</h3>
                                     <p class="postal-texto">En pleno King’s Road: columnas de madera, flores en la cornisa y el primer brindis de la noche.</p>
@@ -585,28 +501,10 @@
                                     <li>El jardín trasero es un refugio secreto, ideal para escapar del bullicio de la ciudad.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: descubre el jardín</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-puente.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-5" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-5" startOffset="50%" text-anchor="middle">CHELSEA</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">20:35</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
                                 <figure class="postal-foto">
@@ -618,7 +516,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-7" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="21:00">
+                <li id="parada-7" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16" data-hora="21:00">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -631,7 +529,7 @@
                             <circle cx="60" cy="60" r="52" class="sello-aro"/>
                             <circle cx="60" cy="60" r="34" class="sello-aro"/>
                             <text class="sello-texto"><textPath href="#sello-curva-6" startOffset="50%" text-anchor="middle">FULHAM · LONDON</textPath></text>
-                            <text x="60" y="66" text-anchor="middle" class="sello-centro">21:00</text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">21:00</p>
                             <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
                             <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
                         </svg>
@@ -640,8 +538,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 7</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Fulham, <time>21:00</time></p>
                                     <h3 class="postal-pub">The Surprise</h3>
                                     <p class="postal-texto">Un pub victoriano con encanto, famoso por su amplia selección de cervezas y su ambiente acogedor.</p>
@@ -650,28 +549,10 @@
                                     <li>Su nombre proviene de un barco de guerra británico, HMS Surprise.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: prueba una cerveza local</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-noria.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-6" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-6" startOffset="50%" text-anchor="middle">FULHAM</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">21:00</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
                                 <figure class="postal-foto">
@@ -683,7 +564,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-8" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="21:25">
+                <li id="parada-8" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16" data-hora="21:25">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -696,7 +577,7 @@
                             <circle cx="60" cy="60" r="52" class="sello-aro"/>
                             <circle cx="60" cy="60" r="34" class="sello-aro"/>
                             <text class="sello-texto"><textPath href="#sello-curva-7" startOffset="50%" text-anchor="middle">NOTTING HILL · LONDON</textPath></text>
-                            <text x="60" y="66" text-anchor="middle" class="sello-centro">21:25</text>
+                            <text x="60" y="66" text-anchor="middle" class="sello-centro">21:25</p>
                             <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
                             <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
                         </svg>
@@ -705,8 +586,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 8</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Notting Hill, <time>21:25</time></p>
                                     <h3 class="postal-pub">Sun in Splendour</h3>
                                     <p class="postal-texto">Amarillo como el sol y con la fachada curva, es la primera parada (o la última) de Portobello Road.</p>
@@ -715,32 +597,14 @@
                                     <li>Su nombre proviene de un verso de la obra "El sueño de una noche de verano" de Shakespeare.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: observa el bullicio</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-shard.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-7" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-7" startOffset="50%" text-anchor="middle">NOTTING HILL</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">21:25</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
-                                <figure class="postal-foto">
-                                    <img src="img/pubs/sun-in-splendour.webp" alt="" loading="lazy">
+                                <figure class="postal-foto postal-foto-real">
+                                    <img src="img/antiguas/sun-in-splendour.webp" alt="" loading="lazy">
                                     <figcaption>Recuerdo de Londres · Sun in Splendour</figcaption>
                                 </figure>
                             </div>
@@ -748,7 +612,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-9" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="21:50">
+                <li id="parada-9" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16" data-hora="21:50">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -770,8 +634,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 9</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Blackfriars, <time>21:50</time></p>
                                     <h3 class="postal-pub">The Black Friar</h3>
                                     <p class="postal-texto">Un pub con forma de cuña, fachada art nouveau y un fraile de bronce que saluda desde la esquina.</p>
@@ -780,32 +645,14 @@
                                     <li>El edificio actual data de 1905, y es un ejemplo destacado de la arquitectura de pubs de la época.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: descubre su historia</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-bigben.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-8" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-8" startOffset="50%" text-anchor="middle">BLACKFRIARS</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">21:50</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
-                                <figure class="postal-foto">
-                                    <img src="img/pubs/black-friar.webp" alt="" loading="lazy">
+                                <figure class="postal-foto postal-foto-real">
+                                    <img src="img/antiguas/black-friar.webp" alt="" loading="lazy">
                                     <figcaption>Recuerdo de Londres · The Black Friar</figcaption>
                                 </figure>
                             </div>
@@ -813,7 +660,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-10" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="22:15">
+                <li id="parada-10" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16" data-hora="22:15">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -835,8 +682,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 10</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Ciudad de Londres, <time>22:15</time></p>
                                     <h3 class="postal-pub">Ye Olde Cheshire Cheese</h3>
                                     <p class="postal-texto">Vigas negras, ventanas de rombos y una lámpara dorada sobre la puerta: un pub con aire de posada de caminos.</p>
@@ -845,32 +693,14 @@
                                     <li>Su nombre proviene de un queso famoso que se vendía en la zona en el pasado.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: prueba la sidra</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-puente.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-9" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-9" startOffset="50%" text-anchor="middle">CIUDAD DE LONDRES</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">22:15</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
-                                <figure class="postal-foto">
-                                    <img src="img/pubs/cheshire-cheese.webp" alt="" loading="lazy">
+                                <figure class="postal-foto postal-foto-real">
+                                    <img src="img/antiguas/cheshire-cheese.webp" alt="" loading="lazy">
                                     <figcaption>Recuerdo de Londres · Ye Olde Cheshire Cheese</figcaption>
                                 </figure>
                             </div>
@@ -878,7 +708,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-11" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="22:40">
+                <li id="parada-11" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16" data-hora="22:40">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -900,8 +730,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 11</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Londres, <time>22:40</time></p>
                                     <h3 class="postal-pub">Coach and Horses</h3>
                                     <p class="postal-texto">Un pub tradicional con un ambiente acogedor, famoso por sus cervezas y su comida casera.</p>
@@ -910,32 +741,14 @@
                                     <li>El pub tiene una historia que se remonta al menos a 1738.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: disfruta de una pinta</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-noria.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-10" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-10" startOffset="50%" text-anchor="middle">LONDRES</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">22:40</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
-                                <figure class="postal-foto">
-                                    <img src="img/pubs/coach-and-horses.webp" alt="" loading="lazy">
+                                <figure class="postal-foto postal-foto-real">
+                                    <img src="img/antiguas/coach-and-horses.webp" alt="" loading="lazy">
                                     <figcaption>Recuerdo de Londres · Coach and Horses</figcaption>
                                 </figure>
                             </div>
@@ -943,7 +756,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-12" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="23:15">
+                <li id="parada-12" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row-reverse md:gap-14 lg:px-16" data-hora="23:15">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -965,8 +778,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 12</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Londres, <time>23:15</time></p>
                                     <h3 class="postal-pub">The Churchill Arms</h3>
                                     <p class="postal-texto">Una de las fachadas más fotografiadas de Londres, cubierta de flores y de banderas británicas.</p>
@@ -975,32 +789,14 @@
                                     <li>Su nombre proviene de Winston Churchill, quien era cliente habitual.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: admira la fachada</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-shard.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-11" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-11" startOffset="50%" text-anchor="middle">LONDRES</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">23:15</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
-                                <figure class="postal-foto">
-                                    <img src="img/pubs/churchill-arms.webp" alt="" loading="lazy">
+                                <figure class="postal-foto postal-foto-real">
+                                    <img src="img/antiguas/churchill-arms.webp" alt="" loading="lazy">
                                     <figcaption>Recuerdo de Londres · The Churchill Arms</figcaption>
                                 </figure>
                             </div>
@@ -1008,7 +804,7 @@
                         <button class="postal-voltear" type="button" aria-pressed="false">Dar la vuelta <span aria-hidden="true">↻</span></button>
                     </article>
                 </li>
-                <li id="parada-13" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16 xl:pr-[15rem]" data-hora="23:45">
+                <li id="parada-13" class="parada flex min-h-[70svh] flex-col items-center justify-center gap-8 px-6 py-10 md:flex-row md:gap-14 lg:px-16" data-hora="23:45">
                     <div class="parada-carta carta-volteable">
                         <div class="carta-giro">
                             <div class="carta carta-dorso" aria-hidden="true"></div>
@@ -1030,8 +826,9 @@
                         <div class="postal-giro">
                             <!-- DORSO: lo que nos escribe el viajero desde cada pub -->
                             <div class="postal-cara postal-dorso">
-                                <p class="postal-cabecera">Post Card · Parada 13</p>
+                                <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
+                                    <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Londres, <time>23:45</time></p>
                                     <h3 class="postal-pub">The Holly Bush</h3>
                                     <p class="postal-texto">Escondido en lo alto de una cuesta de Hampstead, con chimeneas y rincones de madera. Última ronda.</p>
@@ -1040,32 +837,14 @@
                                     <li>El pub tiene una conexión histórica con el famoso ladrón de caminos Dick Turpin.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: última parada, disfruta</p>
-                                    <p class="postal-firma">— H.</p>
-                                </div>
-                                <div class="postal-direccion" aria-hidden="true">
-                                    <div class="postal-sello">
-                                        <img src="img/sello-bigben.webp" alt="" width="220" height="268" loading="lazy">
-                                        <span class="postal-sello-texto">London</span>
-                                        <span class="postal-sello-valor">1d</span>
-                                    </div>
-                                    <svg class="postal-matasellos" viewBox="0 0 220 120">
-                                        <defs><path id="postal-curva-12" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-                                        <circle cx="60" cy="60" r="50" class="sello-aro"/>
-                                        <circle cx="60" cy="60" r="33" class="sello-aro"/>
-                                        <text class="sello-texto"><textPath href="#postal-curva-12" startOffset="50%" text-anchor="middle">LONDRES</textPath></text>
-                                        <text x="60" y="66" text-anchor="middle" class="sello-centro">23:45</text>
-                                        <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
-                                        <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-                                    </svg>
-                                    <p class="postal-linea">Para quien lleve</p>
-                                    <p class="postal-linea">esta baraja en el bolsillo</p>
-                                    <p class="postal-linea">London</p>
+                                    <p class="postal-firma">- H.</p>
                                 </div>
                             </div>
+
                             <!-- FRENTE: el pub, como una postal antigua (img/pubs). Si tenéis foto antigua, cambiad el src -->
                             <div class="postal-cara postal-frente" aria-hidden="true">
-                                <figure class="postal-foto">
-                                    <img src="img/pubs/holly-bush.webp" alt="" loading="lazy">
+                                <figure class="postal-foto postal-foto-real">
+                                    <img src="img/antiguas/holly-bush.webp" alt="" loading="lazy">
                                     <figcaption>Recuerdo de Londres · The Holly Bush</figcaption>
                                 </figure>
                             </div>
@@ -1078,10 +857,9 @@
 
         <!-- ================= FIN 2 · LA NOCHE (Michela) ================= -->
 
-        <!-- ================= 3 · FINAL (rama seccion-final · Pilar) ================= -->
+        <!-- ================= 3 · LAST ORDERS + 4 · LA BARAJA (rama seccion-final · Pilar) ================= -->
         <section id="last-orders" class="last-orders papel-antiguo flex min-h-svh flex-col items-center justify-center bg-papel px-6 py-24 text-center text-vino" aria-labelledby="last-titulo">
-            <!-- PROVISIONAL: la campana. Con la ilustración de Pilar, un <img class="campana-ilustracion">
-                 y la animación balancear se le pone a esa imagen (ver styles.css) -->
+            <!-- La campana, ilustrada por Pilar: se balancea al entrar (final.css) -->
             <div class="sello-last" aria-hidden="true">
                 <svg class="sello" viewBox="0 0 220 120" aria-hidden="true">
                             <defs><path id="sello-curva-99" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
@@ -1093,21 +871,16 @@
                             <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
                         </svg>
             </div>
-            <svg class="campana" viewBox="0 0 120 120" aria-hidden="true">
-                <path class="campana-soporte" d="M20 14h80" />
-                <g class="campana-cuerpo">
-                    <path d="M60 14v10" />
-                    <path d="M60 24c-20 0-30 16-30 36v18l-8 10h76l-8-10V60c0-20-10-36-30-36Z" />
-                    <circle cx="60" cy="96" r="7" />
-                </g>
-            </svg>
+            <button class="campana-boton" type="button" aria-label="Tocar la campana">
+                <img class="campana-ilustracion" src="img/campana.webp" alt="" width="459" height="600" loading="lazy">
+            </button>
             <h2 id="last-titulo" class="last-titulo mt-6 font-display text-4xl uppercase tracking-[0.12em] sm:text-7xl sm:tracking-[0.18em] lg:text-8xl">
                 <span aria-hidden="true">L</span><span aria-hidden="true">A</span><span aria-hidden="true">S</span><span aria-hidden="true">T</span>
                 <span aria-hidden="true">O</span><span aria-hidden="true">R</span><span aria-hidden="true">D</span><span aria-hidden="true">E</span><span aria-hidden="true">R</span><span aria-hidden="true">S</span><span aria-hidden="true">!</span>
                 <span class="sr-only">Last orders!</span>
             </h2>
             <p class="last-ding mt-6 font-caligrafia text-5xl text-laton md:text-6xl">ding, ding, ding</p>
-            <p class="mt-6 max-w-md text-tinta/80">Suena la campana del pub. Pero la noche no se acaba: se queda en tu bolsillo.</p>
+            <p class="mt-6 max-w-md text-tinta/80">Suena la campana del pub. Pero la noche no se acaba.</p>
         </section>
 
         
@@ -1163,13 +936,15 @@
                     <p class="text-xs uppercase tracking-[0.3em] text-laton">La baraja</p>
                     <h2 id="baraja-titulo" class="mt-3 font-display text-4xl leading-tight md:text-5xl">Del dorso a la fachada</h2>
                     <p class="mt-4 text-tinta/80">Una baraja completa con 13 pubs dibujados a mano, en una caja mate con letras doradas.</p>
-                    <p id="encargar" class="baraja-precio mt-6 font-display text-5xl">€&nbsp;—</p>
+                    <p id="encargar" class="baraja-precio mt-6 font-display text-5xl">35&nbsp;€</p>
                     <a class="boton boton--vino mt-6" href="mailto:contact@pillartss.com?subject=Pub%20Crawl%20in%20a%20Pocket">Encargar la baraja</a>
                     <p class="mt-7 font-caligrafia text-4xl text-laton">cabe en el bolsillo, palabra</p>
                 </div>
             </div>
         </section>
+        <!-- ================= FIN LAST ORDERS + LA BARAJA ================= -->
 
+        <!-- ================= 3 · FINAL (rama seccion-final · Pilar) ================= -->
         <section id="final" class="final" aria-labelledby="final-titulo">
             <div class="final-escena flex min-h-svh flex-col items-center justify-center overflow-clip px-5 pt-20 pb-8 text-center md:px-10">
                 <!-- La caja, esta vez cerrada (mismo modelo 3D, diferente animación) -->
@@ -1200,7 +975,6 @@
                     <div class="final-texto">
                         <p class="final-antetitulo text-xs uppercase tracking-[0.3em] text-laton">Gracias por participar</p>
                         <p class="final-subtitulo mt-3 font-display text-xl italic text-crema/85 md:text-2xl">Esperamos que hayas disfrutado del recorrido</p>
-                        <p class="mt-4 font-mano italic text-xl text-tiza">pulsa la campanilla para cerrar la caja ↓</p>
                         <h2 class="font-display text-4xl leading-tight md:text-6xl">Fin del recorrido.</h2>
                         <p class="mx-auto mt-3 max-w-md text-crema/85">Cada carta regresa a su sitio, pero la noche sigue. ¡Hasta la próxima!</p>
                     </div>
@@ -1212,11 +986,59 @@
     </main>
 
     <!-- ================= FOOTER (main · los tres) ================= -->
-    <footer class="bg-tinta py-10 text-center text-crema">
-        <div class="mx-auto max-w-7xl px-5 lg:px-10">
-            <p class="font-display text-2xl uppercase tracking-[0.2em]">Pub Crawl in a Pocket</p>
-            <p class="mt-3 text-sm">Pillar Albacete · Michela Santilli · Diego Esteban</p>
-            <p class="mt-1 text-sm text-crema/75">Proyecto final · Maquetación Web con Hojas de Estilo · UDIT 2026/27</p>
+    <footer class="pie">
+        <div class="pie-dentro">
+
+            <!-- Arriba: la invitación, escrita a mano -->
+            <div class="pie-invitacion">
+                <div>
+                    <p class="pie-mano">La noche se acaba.<br>Las cartas, no.</p>
+                    <p class="pie-texto">Escríbenos y te mandamos la baraja: trece pubs de Londres en una caja que cabe en el abrigo.</p>
+                </div>
+                <a class="pie-flecha" href="mailto:contact@pillartss.com?subject=Pub%20Crawl%20in%20a%20Pocket" aria-label="Escribir para encargar la baraja">
+                    <svg viewBox="0 0 120 90" aria-hidden="true">
+                        <path class="pie-circulo" d="M62 8c30 1 52 14 50 36s-28 38-58 37S6 64 8 42 33 4 66 7"/>
+                        <path class="pie-linea" d="M34 46h50 M72 36l13 10-13 10"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Medio: marca, enlaces y redes -->
+            <div class="pie-medio">
+                <a href="#inicio" class="pie-marca">
+                    <span class="pie-sello"><img src="img/favicon.png" alt="" width="64" height="64"></span>
+                    <span class="pie-nombre">Pub Crawl <em>in a</em> Pocket</span>
+                </a>
+
+                <nav class="pie-columna" aria-label="La web">
+                    <p class="pie-titulo">La web</p>
+                    <a href="#inicio">La caja</a>
+                    <a href="#noche">La noche</a>
+                    <a href="#last-orders">Last orders</a>
+                    <a href="#baraja">La baraja</a>
+                </nav>
+
+                <div class="pie-columna">
+                    <p class="pie-titulo">Contacto</p>
+                    <a href="#encargar">Encargar</a>
+                    <a href="mailto:contact@pillartss.com">contact@pillartss.com</a>
+                    <a href="https://pillartss.com/" target="_blank" rel="noopener">pillartss.com</a>
+                </div>
+
+                <div class="pie-redes">
+                    <a href="https://www.instagram.com/pillartss/" target="_blank" rel="noopener" aria-label="Instagram de Pillar">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" class="lleno"/></svg>
+                    </a>
+                    <a href="mailto:contact@pillartss.com" aria-label="Correo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Abajo: línea fina, créditos -->
+            <div class="pie-abajo">
+                <p>© 2026 Pub Crawl in a Pocket</p>
+            </div>
         </div>
     </footer>
 
