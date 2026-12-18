@@ -88,9 +88,11 @@
         animation-duration: 7s;
     }
 
-    /* En móvil, la decoración más discreta para que no tape el título */
+    /* En móvil, la decoración más discreta y solo arriba: las de abajo
+       se montaban encima del título y del texto */
     @media (max-width: 47.99rem) {
         .decoracion { opacity: 0.35; }
+        .decoracion-abajo { display: none; }
     }
 
     @keyframes flotar {
