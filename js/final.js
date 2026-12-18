@@ -76,6 +76,15 @@ if (!movimientoReducido) {
     if (visorFinal) {
         const cierre = { t: 0 };
 
+        // En móvil (pantalla estrecha y alta) la caja abierta no cabe con la cámara tan cerca:
+        // la tapa se sale por un lado y el modelo se corta. Alejamos la cámara.
+        const pantallaEstrecha = window.matchMedia("(max-width: 47.99rem)");
+        function encuadrarCajaFinal() {
+            visorFinal.cameraOrbit = pantallaEstrecha.matches ? "0deg 42deg 160%" : "0deg 42deg 82%";
+        }
+        encuadrarCajaFinal();
+        pantallaEstrecha.addEventListener("change", encuadrarCajaFinal);
+
         function moverCajaFinal() {
             if (!visorFinal.loaded) return;
             visorFinal.currentTime = gsap.utils.clamp(0.001, 0.999, cierre.t) * (visorFinal.duration || 1);
