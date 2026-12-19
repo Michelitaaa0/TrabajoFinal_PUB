@@ -28,11 +28,11 @@
             --color-tinta: #3A2A1E;  /* tinta sepia */
             --color-noche: #1D2033;
 
-            --font-display: "Locked Whisper Serif", "IM Fell English", Georgia, serif; /* PRUEBA */
+            --font-display: "Locked Whisper Serif", "IM Fell English", Georgia, serif;
             --font-versalitas: "IM Fell English SC", Georgia, serif;
             --font-body: "IM Fell English", Georgia, serif;   /* subtítulos y frases: la misma familia que los títulos */
             --font-menu: "IM Fell English", Georgia, serif;      /* el menú, también en IM Fell */
-            --font-mano: "Locked Whisper Serif", "IM Fell English", Georgia, serif;   /* PRUEBA */
+            --font-mano: "Locked Whisper Serif", "IM Fell English", Georgia, serif;
             --font-subtitulo: "Locked Whisper Serif", "IM Fell English", Georgia, serif; /* con la clase italic. Solo mayúsculas: para frases cortas */
             --font-carta: "Quick Signature", "Loveletter No 9", cursive; /* letra a mano de las postales */
             --font-caligrafia: "Locked Whisper Script", "Pinyon Script", cursive; /* para palabras sueltas SIN acentos */
@@ -143,7 +143,7 @@
                 <div class="inicio-textos relative z-10 mt-4 w-full max-w-2xl">
                     <div class="inicio-texto">
                         <p class="inicio-antetitulo text-xs uppercase tracking-[0.3em] text-laton">Una baraja ilustrada · 13 pubs de Londres</p>
-                        <h2 class="mt-3 font-display text-5xl leading-none sm:text-6xl md:text-8xl">13 pubs, 13 cartas.</h2>
+                        <h1 id="inicio-titulo" class="mt-3 font-display text-5xl leading-none sm:text-6xl md:text-8xl">13 pubs, 13 cartas.</h1>
                         <p class="inicio-subtitulo mt-3 font-mano italic text-lg text-tiza md:text-xl">Una noche por Londres, contada con el scroll ↓</p>
                     </div>
                 </div>
@@ -435,7 +435,7 @@
                             <defs><path id="sello-curva-4" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
                             <circle cx="60" cy="60" r="52" class="sello-aro"/>
                             <circle cx="60" cy="60" r="34" class="sello-aro"/>
-                            <text class="sello-texto"><textPath href="#sello-curva-4" startOffset="50%" text-anchor="middle">LONDRES · LONDON</textPath></text>
+                            <text class="sello-texto"><textPath href="#sello-curva-4" startOffset="50%" text-anchor="middle">CROUCH END · LONDON</textPath></text>
                             <text x="60" y="66" text-anchor="middle" class="sello-centro">20:10</text>
                             <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
                             <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
@@ -448,11 +448,13 @@
                                 <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
                                     <span class="postal-hueco-sellos" aria-hidden="true"></span>
-                                    <p class="postal-fecha">Londres, <time>20:10</time></p>
+                                    <p class="postal-fecha">Crouch End, <time>20:10</time></p>
                                     <h3 class="postal-pub">Kings Head</h3>
                                     <p class="postal-texto">Una esquina de ladrillo rojo con torreta y ventanales, imposible de no ver desde la calle.</p>
                                     <ul class="postal-curiosidades">
-                                    <li>Curiosidad pendiente: el barrio y la historia de este Kings Head.</li>
+                                    <li>Ya aparece como King’s Head en 1851, y el edificio actual se levantó en 1892.</li>
+                                    <li>Su nombre se escribe sin apóstrofo y su letrero es el rey de corazones de una baraja: el palo de toda esta noche.</li>
+                                    <li>En el sótano está Downstairs at the King’s Head, un club de comedia que abrió en 1981.</li>
                                     </ul>
                                     <p class="postal-pd">P.D.: mira la torre</p>
                                     <p class="postal-firma">- H.</p>
@@ -1139,6 +1141,7 @@
             <!-- Abajo: línea fina, créditos -->
             <div class="pie-abajo">
                 <p>© 2026 Pub Crawl in a Pocket</p>
+                <p>Ilustraciones: Pillar · Modelo 3D de la caja: Diego · Fotos antiguas de los pubs: internet</p>
             </div>
         </div>
     </footer>
@@ -1154,7 +1157,5 @@
     <script src="js/noche.js"></script>   <!-- Michela -->
     <script src="js/final.js"></script>   <!-- Pilar -->
     <script src="js/album.js"></script>   <!-- Diego · scroll horizontal -->
-    <!-- TEMPORAL: probador de tipografías (abrir la web con ?fuentes). Quitar antes de entregar -->
-    <script src="js/fuentes.js"></script>
 </body>
 </html>
