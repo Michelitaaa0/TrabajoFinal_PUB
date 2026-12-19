@@ -116,7 +116,6 @@
         color: var(--color-crema);
     }
     .marcador-hora { display: block; }
-    }
     .pintas {
         display: flex;
         align-items: end;
@@ -451,3 +450,5 @@
         font-family: var(--font-versalitas);
         font-size: 22px;
     }
+
+}
