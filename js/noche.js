@@ -1,5 +1,5 @@
 /* =========================================================
-   noche.js · 2 · LA NOCHE  (rama seccion-noche · Michela)
+   noche.js · 2 · LA NOCHE  (rama Michela · Michela)
    - Pin + scrub: el cielo se queda fijo y pasa del atardecer a la medianoche
    - toggleActions: cada carta entra girando al llegar a su pub
    - La hora, el contador de pintas (de 1 a 13) y la ruta con la parada actual

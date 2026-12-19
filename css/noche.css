@@ -1,11 +1,11 @@
 /* =========================================================
-   noche.css · 2 · LA NOCHE · rama seccion-noche · Michela
+   noche.css · 2 · LA NOCHE · rama Michela · Michela
    Va en la capa "components" (el orden de capas está en styles.css).
    ========================================================= */
 
 @layer components {
     /* =====================================================
-       2 · LA NOCHE · 13 PUBS  (rama seccion-noche · Michela)
+       2 · LA NOCHE · 13 PUBS  (rama Michela · Michela)
        ===================================================== */
     .noche {
         background: var(--color-noche);

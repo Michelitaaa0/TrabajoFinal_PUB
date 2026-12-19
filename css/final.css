@@ -1,11 +1,11 @@
 /* =========================================================
-   final.css · 3 · LAST ORDERS + 4 · LA BARAJA · rama seccion-final · Pilar
+   final.css · 3 · LAST ORDERS + 4 · LA BARAJA · rama Pillar · Pilar
    Va en la capa "components" (el orden de capas está en styles.css).
    ========================================================= */
 
 @layer components {
     /* =====================================================
-       3 · LAST ORDERS  (rama seccion-final · Pilar)
+       3 · LAST ORDERS  (rama Pillar · Pilar)
        ===================================================== */
     .last-orders { position: relative; overflow: clip; }
     .sello-last {
@@ -79,7 +79,7 @@
 
 
     /* =====================================================
-       4 · LA BARAJA  (rama seccion-final · Pilar)
+       4 · LA BARAJA  (rama Pillar · Pilar)
        ===================================================== */
 
     /* Sin animaciones: las cinco cartas en fila, boca arriba */

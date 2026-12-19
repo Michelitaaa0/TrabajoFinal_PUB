@@ -1,5 +1,5 @@
 /* =========================================================
-   final.js · 3 · LAST ORDERS + 4 · LA BARAJA  (rama seccion-final · Pilar)
+   final.js · 3 · LAST ORDERS + 4 · LA BARAJA  (rama Pillar · Pilar)
    - Last orders: ScrollTrigger pone la clase .sonando y el CSS
      hace el resto (@keyframes: la campana se balancea y caen las letras)
    - La baraja: pin + scrub. Las cartas salen boca abajo, se abren
@@ -14,6 +14,24 @@ if (campanaBoton) {
         campana.style.animation = "none";
         void campana.offsetWidth; // reinicia la animación
         campana.style.animation = "balancear 0.9s ease-in-out 3";
+    });
+}
+
+/* ---------- PANTALLA DE CARGA DE LA CAJA FINAL ----------
+   Fuera del "if": con movimiento reducido también tiene que desaparecer */
+const visorFinal = document.querySelector("#visor-caja-final");
+if (visorFinal) {
+    const cargaFinal = visorFinal.querySelector(".carga");
+    const cargaFinalBarra = visorFinal.querySelector(".carga-barra");
+
+    visorFinal.addEventListener("progress", function (e) {
+        cargaFinalBarra.style.width = e.detail.totalProgress * 100 + "%";
+    });
+    visorFinal.addEventListener("load", function () {
+        cargaFinal.classList.add("oculta");
+    });
+    visorFinal.addEventListener("error", function () {
+        cargaFinal.querySelector("p").textContent = "No se ha podido cargar la caja.";
     });
 }
 
@@ -72,7 +90,6 @@ if (!movimientoReducido) {
         .to({}, { duration: 0.3 }); // un respiro antes de soltar el pin
 
     /* ---------- 3 · LA CAJA SE CIERRA (scrub) ---------- */
-    const visorFinal = document.querySelector("#visor-caja-final");
     if (visorFinal) {
         const cierre = { t: 0 };
 
@@ -91,7 +108,6 @@ if (!movimientoReducido) {
         }
 
         visorFinal.addEventListener("load", function () {
-            visorFinal.querySelector(".carga").classList.add("oculta");
             setTimeout(function () {
                 visorFinal.play();
                 setTimeout(function () {
