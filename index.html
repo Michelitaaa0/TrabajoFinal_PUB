@@ -8,7 +8,8 @@
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <meta name="description" content="Una baraja ilustrada de 13 pubs de Londres convertida en una noche de pub crawl. Proyecto final de Maquetación Web, UDIT.">
 
-    <!-- Tipografías: IM Fell English y Locked Whisper van en fonts/ (ver styles.css).
+    <!-- Tipografías: las nuestras van en fonts/ (IM Fell English, Locked Whisper, Quick Signature,
+         Loveletter No 9, Dancing Script · ver styles.css).
          De Google: Pinyon Script (reserva de la caligrafía) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +34,6 @@
             --font-body: "IM Fell English", Georgia, serif;   /* subtítulos y frases: la misma familia que los títulos */
             --font-menu: "IM Fell English", Georgia, serif;      /* el menú, también en IM Fell */
             --font-mano: "Locked Whisper Serif", "IM Fell English", Georgia, serif;
-            --font-subtitulo: "Locked Whisper Serif", "IM Fell English", Georgia, serif; /* con la clase italic. Solo mayúsculas: para frases cortas */
             --font-carta: "Quick Signature", "Loveletter No 9", cursive; /* letra a mano de las postales */
             --font-caligrafia: "Locked Whisper Script", "Pinyon Script", cursive; /* para palabras sueltas SIN acentos */
         }
@@ -82,7 +82,7 @@
 
     <main>
         <!-- ================= 1 · INICIO · LA CAJA (rama diego · Diego) ================= -->
-        <section id="inicio" class="inicio" aria-labelledby="inicio-titulo">
+        <section id="inicio" class="inicio carton-caja" aria-labelledby="inicio-titulo">
             <div class="inicio-escena flex min-h-svh flex-col items-center justify-center overflow-clip px-5 pt-20 pb-8 text-center md:px-10">
 
                 <!-- Dorsos y dados que flotan (decoración, CSS @keyframes) -->
@@ -221,7 +221,7 @@
             </div>
 
             <header class="noche-intro relative z-10 flex min-h-svh flex-col items-center justify-center px-6 text-center">
-                <p class="text-xs uppercase tracking-[0.3em] text-tiza">18:30 · Chelsea</p>
+                <p class="text-xs uppercase tracking-[0.3em] text-tiza">18:30 · Wapping</p>
                 <h2 id="noche-titulo" class="mt-4 font-display text-5xl md:text-7xl">La noche cabe en el bolsillo</h2>
                 <p class="mt-4 max-w-md text-crema/85">Trece paradas, de pub en pub, mientras el cielo pasa del atardecer a la medianoche.</p>
             </header>
@@ -454,7 +454,7 @@
                                     <span class="postal-hueco-sellos" aria-hidden="true"></span>
                                     <p class="postal-fecha">Chelsea, <time>20:35</time></p>
                                     <h3 class="postal-pub">The Cadogan Arms</h3>
-                                    <p class="postal-texto">En pleno King’s Road: columnas de madera, flores en la cornisa y el primer brindis de la noche.</p>
+                                    <p class="postal-texto">En pleno King’s Road: columnas de madera, flores en la cornisa y un brindis a mitad de la noche.</p>
                                     <ul class="postal-curiosidades">
                                     <li>Se dice que aquí se escribió parte de la letra de la canción "Chelsea Dagger".</li>
                                     <li>El jardín trasero es un refugio secreto, ideal para escapar del bullicio de la ciudad.</li>
@@ -478,7 +478,7 @@
                             <defs><path id="sello-curva-6" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
                             <circle cx="60" cy="60" r="52" class="sello-aro"/>
                             <circle cx="60" cy="60" r="34" class="sello-aro"/>
-                            <text class="sello-texto"><textPath href="#sello-curva-6" startOffset="50%" text-anchor="middle">FULHAM · LONDON</textPath></text>
+                            <text class="sello-texto"><textPath href="#sello-curva-6" startOffset="50%" text-anchor="middle">CHELSEA · LONDON</textPath></text>
                             <text x="60" y="66" text-anchor="middle" class="sello-centro">21:00</text>
                             <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
                             <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
@@ -491,7 +491,7 @@
                                 <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
                                     <span class="postal-hueco-sellos" aria-hidden="true"></span>
-                                    <p class="postal-fecha">Fulham, <time>21:00</time></p>
+                                    <p class="postal-fecha">Chelsea, <time>21:00</time></p>
                                     <h3 class="postal-pub">The Surprise</h3>
                                     <p class="postal-texto">Un pub victoriano con encanto, famoso por su amplia selección de cervezas y su ambiente acogedor.</p>
                                     <ul class="postal-curiosidades">
@@ -634,7 +634,7 @@
                             <defs><path id="sello-curva-10" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
                             <circle cx="60" cy="60" r="52" class="sello-aro"/>
                             <circle cx="60" cy="60" r="34" class="sello-aro"/>
-                            <text class="sello-texto"><textPath href="#sello-curva-10" startOffset="50%" text-anchor="middle">LONDON</textPath></text>
+                            <text class="sello-texto"><textPath href="#sello-curva-10" startOffset="50%" text-anchor="middle">MAYFAIR · LONDON</textPath></text>
                             <text x="60" y="66" text-anchor="middle" class="sello-centro">22:40</text>
                             <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
                             <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
@@ -647,7 +647,7 @@
                                 <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
                                     <span class="postal-hueco-sellos" aria-hidden="true"></span>
-                                    <p class="postal-fecha">Londres, <time>22:40</time></p>
+                                    <p class="postal-fecha">Mayfair, <time>22:40</time></p>
                                     <h3 class="postal-pub">Coach and Horses</h3>
                                     <p class="postal-texto">Un pub tradicional con un ambiente acogedor, famoso por sus cervezas y su comida casera.</p>
                                     <ul class="postal-curiosidades">
@@ -673,7 +673,7 @@
                             <defs><path id="sello-curva-11" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
                             <circle cx="60" cy="60" r="52" class="sello-aro"/>
                             <circle cx="60" cy="60" r="34" class="sello-aro"/>
-                            <text class="sello-texto"><textPath href="#sello-curva-11" startOffset="50%" text-anchor="middle">LONDON</textPath></text>
+                            <text class="sello-texto"><textPath href="#sello-curva-11" startOffset="50%" text-anchor="middle">KENSINGTON · LONDON</textPath></text>
                             <text x="60" y="66" text-anchor="middle" class="sello-centro">23:15</text>
                             <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
                             <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
@@ -686,7 +686,7 @@
                                 <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
                                     <span class="postal-hueco-sellos" aria-hidden="true"></span>
-                                    <p class="postal-fecha">Londres, <time>23:15</time></p>
+                                    <p class="postal-fecha">Kensington, <time>23:15</time></p>
                                     <h3 class="postal-pub">The Churchill Arms</h3>
                                     <p class="postal-texto">Una de las fachadas más fotografiadas de Londres, cubierta de flores y de banderas británicas.</p>
                                     <ul class="postal-curiosidades">
@@ -712,7 +712,7 @@
                             <defs><path id="sello-curva-12" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
                             <circle cx="60" cy="60" r="52" class="sello-aro"/>
                             <circle cx="60" cy="60" r="34" class="sello-aro"/>
-                            <text class="sello-texto"><textPath href="#sello-curva-12" startOffset="50%" text-anchor="middle">LONDON</textPath></text>
+                            <text class="sello-texto"><textPath href="#sello-curva-12" startOffset="50%" text-anchor="middle">HAMPSTEAD · LONDON</textPath></text>
                             <text x="60" y="66" text-anchor="middle" class="sello-centro">23:45</text>
                             <text x="60" y="100" text-anchor="middle" class="sello-texto">DIC · 2026</text>
                             <path class="sello-ondas" d="M120 38 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 60 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M120 82 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
@@ -725,7 +725,7 @@
                                 <!-- Lo que nos escribe el viajero (el fondo es la postal antigua: img/postal-*.webp) -->
                                 <div class="postal-mensaje">
                                     <span class="postal-hueco-sellos" aria-hidden="true"></span>
-                                    <p class="postal-fecha">Londres, <time>23:45</time></p>
+                                    <p class="postal-fecha">Hampstead, <time>23:45</time></p>
                                     <h3 class="postal-pub">The Holly Bush</h3>
                                     <p class="postal-texto">Escondido en lo alto de una cuesta de Hampstead, con chimeneas y rincones de madera. Última ronda.</p>
                                     <ul class="postal-curiosidades">
@@ -856,7 +856,7 @@
                         </li>
                         <li class="album-foto" style="--giro: 2deg">
                             <figure>
-                                <img src="img/antiguas/blue-anchor.webp" alt="Foto antigua en blanco y negro de Blue Anchor" width="888" height="666" loading="lazy">
+                                <img src="img/antiguas/blue-anchor.webp" alt="Foto antigua en blanco y negro de Blue Anchor" width="602" height="900" loading="lazy">
                                 <figcaption>Blue Anchor</figcaption>
                             </figure>
                         </li>
@@ -868,14 +868,26 @@
                         </li>
                         <li class="album-foto" style="--giro: 3deg">
                             <figure>
-                                <img src="img/antiguas/golden-eagle.webp" alt="Foto antigua en blanco y negro de Golden Eagle" width="299" height="433" loading="lazy">
+                                <img src="img/antiguas/golden-eagle.webp" alt="Foto antigua en blanco y negro de Golden Eagle" width="1014" height="720" loading="lazy">
                                 <figcaption>Golden Eagle</figcaption>
                             </figure>
                         </li>
                         <li class="album-foto" style="--giro: -2deg">
                             <figure>
-                                <img src="img/antiguas/kings-head.webp" alt="Foto antigua en blanco y negro de Kings Head" width="463" height="431" loading="lazy">
+                                <img src="img/antiguas/kings-head.webp" alt="Foto antigua en blanco y negro de Kings Head" width="560" height="357" loading="lazy">
                                 <figcaption>Kings Head</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: 2.5deg">
+                            <figure>
+                                <img src="img/antiguas/cadogan-arms.webp" alt="Foto en blanco y negro de The Cadogan Arms" width="533" height="800" loading="lazy">
+                                <figcaption>The Cadogan Arms</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: -1.5deg">
+                            <figure>
+                                <img src="img/antiguas/the-surprise.webp" alt="Foto antigua en blanco y negro de The Surprise" width="556" height="448" loading="lazy">
+                                <figcaption>The Surprise</figcaption>
                             </figure>
                         </li>
                         <li class="album-foto" style="--giro: 1.5deg">
@@ -892,13 +904,13 @@
                         </li>
                         <li class="album-foto" style="--giro: 2.5deg">
                             <figure>
-                                <img src="img/antiguas/cheshire-cheese.webp" alt="Foto antigua en blanco y negro de Ye Olde Cheshire Cheese" width="350" height="224" loading="lazy">
+                                <img src="img/antiguas/cheshire-cheese.webp" alt="Foto antigua en blanco y negro de Ye Olde Cheshire Cheese" width="584" height="900" loading="lazy">
                                 <figcaption>Ye Olde Cheshire Cheese</figcaption>
                             </figure>
                         </li>
                         <li class="album-foto" style="--giro: -1deg">
                             <figure>
-                                <img src="img/antiguas/coach-and-horses.webp" alt="Foto antigua en blanco y negro de Coach and Horses" width="680" height="900" loading="lazy">
+                                <img src="img/antiguas/coach-and-horses.webp" alt="Foto antigua en blanco y negro de Coach and Horses" width="495" height="619" loading="lazy">
                                 <figcaption>Coach and Horses</figcaption>
                             </figure>
                         </li>
@@ -923,7 +935,7 @@
 
                 <!-- Contador y rayitas: qué foto se está viendo (album.js los actualiza) -->
                 <div class="album-meta" aria-hidden="true">
-                    <p class="font-versalitas text-xl tracking-[0.12em] text-tiza"><span id="album-contador">01</span> / <span id="album-total">11</span></p>
+                    <p class="font-versalitas text-xl tracking-[0.12em] text-tiza"><span id="album-contador">01</span> / <span id="album-total">13</span></p>
                     <ol class="album-rayas"></ol>
                 </div>
             </div>
@@ -931,10 +943,10 @@
         <!-- ================= FIN 5 · EL ÁLBUM (Diego) ================= -->
 
         <!-- ================= 3 · FINAL (rama Pillar · Pilar) ================= -->
-        <section id="final" class="final" aria-labelledby="final-titulo">
+        <section id="final" class="final carton-caja" aria-labelledby="final-titulo">
             <div class="final-escena flex min-h-svh flex-col items-center justify-center overflow-clip px-5 pt-20 pb-8 text-center md:px-10">
                 <!-- La caja, esta vez cerrada (mismo modelo 3D, diferente animación) -->
-                <div class="final_modelo relative h-[52svh] w-full md:h-[62svh]">
+                <div class="final-modelo relative h-[52svh] w-full md:h-[62svh]">
                     <model-viewer id="visor-caja-final"
                         src="models/caja.glb"
                         alt="Caja de la baraja Pub Crawl in a Pocket en 3D"
@@ -960,7 +972,7 @@
                 <div class="final-textos relative z-10 mt-4 w-full max-w-2xl">
                     <div class="final-texto">
                         <p class="final-antetitulo text-xs uppercase tracking-[0.3em] text-laton">Gracias por participar</p>
-                        <p class="final-subtitulo mt-3 font-display text-xl italic text-crema/85 md:text-2xl">Esperamos que hayas disfrutado del recorrido</p>
+                        <p class="final-subtitulo mt-3 font-display text-xl italic text-crema/85 md:text-2xl">Esperamos que hayas disfrutado de la noche</p>
                         <h2 class="font-display text-4xl leading-tight md:text-6xl">Fin del recorrido.</h2>
                         <p class="mx-auto mt-3 max-w-md text-crema/85">Cada carta regresa a su sitio, pero la noche sigue. ¡Hasta la próxima!</p>
                     </div>
@@ -1002,6 +1014,7 @@
                     <a href="#noche">La noche</a>
                     <a href="#last-orders">Last orders</a>
                     <a href="#baraja">La baraja</a>
+                    <a href="#album">El álbum</a>
                 </nav>
 
                 <div class="pie-columna">
