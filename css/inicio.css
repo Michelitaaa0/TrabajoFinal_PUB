@@ -1,11 +1,11 @@
 /* =========================================================
-   inicio.css · 1 · LA CAJA · rama seccion-inicio · Diego
+   inicio.css · 1 · LA CAJA · rama diego · Diego
    Va en la capa "components" (el orden de capas está en styles.css).
    ========================================================= */
 
 @layer components {
     /* =====================================================
-       1 · INICIO · LA CAJA  (rama seccion-inicio · Diego)
+       1 · INICIO · LA CAJA  (rama diego · Diego)
        ===================================================== */
     .inicio {
         background:
@@ -23,27 +23,6 @@
         position: sticky;
         top: 0;
         height: 100svh;
-    }
-
-    /* Líneas del título: suben "desde dentro" */
-    .linea {
-        display: block;
-        overflow: clip;
-        padding-bottom: 0.08em;
-    }
-    .linea-texto { display: block; }
-
-    .campanilla-icono {
-        width: 1.1rem;
-        height: 1.1rem;
-        fill: currentColor;
-        transform-origin: 50% 10%;
-    }
-    #campanilla.sonando .campanilla-icono { animation: tilin 0.5s ease-in-out 3; }
-
-    @keyframes tilin {
-        25% { rotate: 18deg; }
-        75% { rotate: -18deg; }
     }
 
     /* Dorsos y dados que flotan */
@@ -170,14 +149,7 @@
         border-radius: 0.5rem;
     }
 
-    /* Los dos textos (portada y mazo) en el mismo sitio, uno encima del otro.
-       Sin animaciones, uno debajo del otro y los dos visibles. */
+    /* El texto de la portada, en su sitio debajo de la caja */
     .anim .inicio-textos { display: grid; }
     .anim .inicio-textos > * { grid-area: 1 / 1; }
-    .anim .inicio-mazo {
-        align-self: center;
-        opacity: 0;
-        visibility: hidden;
-    }
-    html:not(.anim) .inicio-mazo { margin-top: 3rem; }
 }

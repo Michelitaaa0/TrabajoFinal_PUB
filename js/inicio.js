@@ -1,8 +1,7 @@
 /* =========================================================
-   inicio.js · 1 · LA CAJA  (rama seccion-inicio · Diego)
+   inicio.js · 1 · LA CAJA  (rama diego · Diego)
    - Pantalla de carga del modelo 3D
    - Intro con timeline al cargar
-   - La campanilla: suena y baja hasta el primer pub
    - Scroll (scrub): la caja se abre, la tapa queda debajo
      y las cartas salen en abanico hasta el primer plano
    ========================================================= */
@@ -19,57 +18,24 @@ visorCaja.addEventListener("progress", function (e) {
 visorCaja.addEventListener("load", function () {
     carga.classList.add("oculta");
 });
+// Si el modelo no carga, lo decimos en vez de dejar la pantalla de carga para siempre
+visorCaja.addEventListener("error", function () {
+    carga.querySelector("p").textContent = "No se ha podido cargar la caja.";
+});
 
-/* ---------- 2 · LA CAMPANILLA ---------- */
-const campanilla = document.querySelector("#campanilla");
-
-// Un "ding" de campana hecho con el navegador (Web Audio), sin archivos de sonido
-function sonarCampanilla() {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    [0, 0.35, 0.7].forEach(function (retraso) {
-        [1320, 2640, 3960].forEach(function (frecuencia, i) {
-            const osc = ctx.createOscillator();
-            const vol = ctx.createGain();
-            const t = ctx.currentTime + retraso;
-            osc.frequency.value = frecuencia;
-            vol.gain.setValueAtTime(0.12 / (i + 1), t);
-            vol.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
-            osc.connect(vol).connect(ctx.destination);
-            osc.start(t);
-            osc.stop(t + 1.3);
-        });
-    });
-}
-
-// "if": si el botón no está en el HTML, el resto de la sección sigue funcionando
-if (campanilla) {
-    campanilla.addEventListener("click", function () {
-        sonarCampanilla();
-        campanilla.classList.remove("sonando");
-        void campanilla.offsetWidth; // reinicia la animación CSS si se pulsa otra vez
-        campanilla.classList.add("sonando");
-        irA("#noche"); // función de main.js
-    });
-}
-
-/* ---------- 3 · LA CAJA SE GIRA ARRASTRANDO ---------- */
 if (!movimientoReducido) {
-    /* ---------- 4 · INTRO (timeline al cargar) ---------- */
+    /* ---------- 2 · INTRO (timeline al cargar) ---------- */
     const intro = gsap.timeline({ defaults: { duration: 0.9, ease: "power3.out" } });
 
     intro
         .from(".cabecera", { yPercent: -100 })
         .from(".inicio-antetitulo", { autoAlpha: 0, y: 20 }, "-=0.5")
-        .from(".linea-texto", { yPercent: 110, stagger: 0.15 }, "<0.1")
         .from(".inicio-subtitulo", { autoAlpha: 0, y: 20 }, "-=0.5")
-        .from("#campanilla, #campanilla + p", { autoAlpha: 0, y: 20, stagger: 0.1 }, "-=0.5")
         // opacity y no autoAlpha: con visibility: hidden, model-viewer deja de pintar el modelo
         .from(".inicio-modelo", { opacity: 0, scale: 0.85, duration: 1.2 }, 0.3)
         .from(".decoracion > *", { autoAlpha: 0, scale: 0.6, stagger: 0.08, ease: "back.out(1.7)" }, 0.6);
 
-    /* ---------- 5 · LA CAJA SE ABRE (sticky + scrub) ----------
+    /* ---------- 3 · LA CAJA SE ABRE (sticky + scrub) ----------
        GSAP anima estos números y moverCaja() se los pasa a model-viewer */
     const caja = { abrir: 0, giro: -20, altura: 60, distancia: 136, centro: 0 }; // igual que camera-orbit en el HTML
 
@@ -170,7 +136,5 @@ if (!movimientoReducido) {
             scale: grande,
             duration: 0.4,
             ease: "power2.inOut"
-        })
-        // 5. Y debajo, el texto del mazo
-        .to(".inicio-mazo", { autoAlpha: 1, duration: 0.25 }, "-=0.2");
+        });
 }
