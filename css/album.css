@@ -108,13 +108,4 @@
         transition: background-color 0.3s ease;
     }
     .album-rayas li.hecha { background: var(--color-tiza); }
-
-    /* ---------- Móvil (con animaciones): carrusel que se desliza con el dedo ---------- */
-    @media (max-width: 47.99rem) {
-        .anim .album-carril { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-        .anim .album-carril::-webkit-scrollbar { display: none; }
-        /* aquí no se baja: se desliza */
-        .anim .album-aviso-anim { display: none; }
-        .anim .album-aviso-quieto { display: inline; }
-    }
 }

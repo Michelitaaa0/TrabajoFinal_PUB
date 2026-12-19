@@ -1,10 +1,9 @@
 /* =========================================================
    album.js · 5 · EL ÁLBUM: los pubs de antes (Diego)
    Scroll horizontal, con el mismo esquema que el ejemplo de clase:
-   - Ordenador: la sección se queda fija (pin) y, al bajar, la fila de
-     fotos avanza hacia la izquierda (scrub) y se para en cada foto (snap).
-     Cada foto entra con containerAnimation.
-   - Móvil: carrusel que se desliza con el dedo (scroll-snap en album.css).
+   - En todas las pantallas (también móvil): la sección se queda fija (pin)
+     y, al bajar, la fila de fotos avanza hacia la izquierda (scrub) y se
+     para en cada foto (snap). Cada foto entra con containerAnimation.
    - Movimiento reducido: nada de GSAP; la fila se desliza a mano.
    ========================================================= */
 
@@ -44,8 +43,8 @@ function posarFoto(foto) {
 
 const albumMM = gsap.matchMedia();
 
-/* ---------- ORDENADOR: pin + scrub + snap ---------- */
-albumMM.add("(prefers-reduced-motion: no-preference) and (min-width: 48rem)", function () {
+/* ---------- ORDENADOR Y MÓVIL: pin + scrub + snap ---------- */
+albumMM.add("(prefers-reduced-motion: no-preference)", function () {
     // Cuánto se mueve la fila para dejar cada foto en el centro de la pantalla
     const centrar = function (foto) {
         const caja = foto.getBoundingClientRect();
@@ -115,30 +114,6 @@ albumMM.add("(prefers-reduced-motion: no-preference) and (min-width: 48rem)", fu
         ease: "power3.out",
         scrollTrigger: { trigger: albumSeccion, start: "top 70%", toggleActions: "play none none reverse" }
     });
-});
-
-/* ---------- MÓVIL: carrusel con el dedo, sin pin ---------- */
-albumMM.add("(prefers-reduced-motion: no-preference) and (max-width: 47.99rem)", function () {
-    albumCarril.setAttribute("data-lenis-prevent", ""); // que Lenis no se coma el gesto horizontal
-    const entradas = albumFotos.map(function (foto) { return posarFoto(foto).pause(); });
-
-    function alDeslizar() {
-        const centro = albumCarril.scrollLeft + albumCarril.clientWidth / 2;
-        albumFotos.forEach(function (foto, i) {
-            // la foto se posa la primera vez que asoma
-            if (foto.offsetLeft < albumCarril.scrollLeft + albumCarril.clientWidth * 0.9) entradas[i].play();
-            if (foto.offsetLeft <= centro && centro < foto.offsetLeft + foto.offsetWidth + 40) marcarFoto(i);
-        });
-    }
-    albumCarril.addEventListener("scroll", alDeslizar, { passive: true });
-    ScrollTrigger.create({ trigger: albumSeccion, start: "top 65%", once: true, onEnter: alDeslizar });
-
-    return function () {
-        albumCarril.removeEventListener("scroll", alDeslizar);
-        albumCarril.removeAttribute("data-lenis-prevent");
-        albumCarril.scrollLeft = 0;
-        entradas.forEach(function (tl) { tl.revert(); });
-    };
 });
 
 // El álbum está ENTRE la baraja y el final, pero su JS va después de final.js:

@@ -221,11 +221,12 @@
         margin-top: -2%;
     }
 
-    /* Todo el mensaje con la misma letra y el mismo tamaño */
+    /* Letra legible (IM Fell English, de imprenta antigua). La cursiva a mano
+       (--font-carta) costaba leerla: ahora solo queda en la firma. */
     .postal-mensaje {
-        font-family: var(--font-carta);
-        font-size: clamp(0.85rem, 3.1cqw, 1.05rem);
-        line-height: 1.55;                  /* la letra tiene muchos rizos: necesita aire */
+        font-family: "IM Fell English", Georgia, serif;
+        font-size: clamp(0.9rem, 3.3cqw, 1.1rem);
+        line-height: 1.45;
         color: #2B1F17;                     /* tinta de pluma, sepia muy oscura */
     }
     .postal-mensaje > *,
@@ -236,8 +237,16 @@
         font-weight: 400;
         line-height: inherit;
     }
+    .postal-pub {
+        font-family: var(--font-versalitas);
+        font-size: 1.3em;
+    }
+    .postal-fecha,
+    .postal-pd { font-style: italic; }
     .postal-curiosidades li::before { content: "- "; }
     .postal-firma {
+        font-family: var(--font-carta);
+        font-size: 1.3em;
         position: absolute;                 /* abajo a la derecha, lejos del matasellos */
         right: 7%;
         bottom: 7%;
