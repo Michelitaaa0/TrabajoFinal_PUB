@@ -77,6 +77,13 @@
     src: url(../fonts/loveletter-no-9.woff2) format("woff2");
     font-display: swap;
 }
+/* Dancing Script (Google Fonts, licencia OFL: ver fonts/Dancing-Script-OFL.txt).
+   La letra a mano de las postales: más fácil de leer que Quick Signature. */
+@font-face {
+    font-family: "Dancing Script";
+    src: url(../fonts/dancing-script.woff2) format("woff2");
+    font-display: swap;
+}
 
 /* ================= 1 · BASE ================= */
 @layer base {

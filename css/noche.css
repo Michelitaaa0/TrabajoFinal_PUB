@@ -218,11 +218,12 @@
         margin-top: -2%;
     }
 
-    /* Todo el mensaje con la misma letra y el mismo tamaño */
+    /* Todo el mensaje con la misma letra y el mismo tamaño.
+       Dancing Script: a mano pero fácil de leer. Grande, para que llene la postal sin salirse */
     .postal-mensaje {
-        font-family: var(--font-carta);
-        font-size: clamp(0.85rem, 3.1cqw, 1.05rem);
-        line-height: 1.55;                  /* la letra tiene muchos rizos: necesita aire */
+        font-family: "Dancing Script", var(--font-carta);
+        font-size: clamp(0.95rem, 4.2cqw, 1.4rem);
+        line-height: 1.5;
         color: #2B1F17;                     /* tinta de pluma, sepia muy oscura */
     }
     .postal-mensaje > *,
