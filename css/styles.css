@@ -77,6 +77,13 @@
     src: url(../fonts/loveletter-no-9.woff2) format("woff2");
     font-display: swap;
 }
+/* Dancing Script (Google Fonts, licencia OFL: ver fonts/Dancing-Script-OFL.txt).
+   La letra a mano de las postales: más fácil de leer que Quick Signature. */
+@font-face {
+    font-family: "Dancing Script";
+    src: url(../fonts/dancing-script.woff2) format("woff2");
+    font-display: swap;
+}
 
 /* ================= 1 · BASE ================= */
 @layer base {
@@ -166,7 +173,8 @@
         background: var(--color-vino);
         border-bottom: 1px solid color-mix(in srgb, var(--color-crema) 14%, transparent);
     }
-    @media (min-width: 48rem) {
+    /* Desde 64rem (ordenador) el menú cabe en una línea; en tablet sigue desplegable */
+    @media (min-width: 64rem) {
         .menu,
         .menu.abierto {
             display: block;
@@ -186,8 +194,13 @@
         font-size: 0.85rem;
         letter-spacing: 0.16em;
         text-transform: uppercase;
+        white-space: nowrap; /* cada enlace en una sola línea */
         color: var(--color-crema);
         transition: color 0.2s;
+    }
+    /* Portátiles pequeños: un poco menos de espacio entre letras para que quepa todo */
+    @media (min-width: 64rem) and (max-width: 79.99rem) {
+        .menu-enlace { letter-spacing: 0.08em; }
     }
     .menu-enlace:hover,
     .menu-enlace:focus-visible { color: var(--color-tiza); }

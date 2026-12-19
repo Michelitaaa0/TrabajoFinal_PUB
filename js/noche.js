@@ -113,14 +113,24 @@ if (!movimientoReducido) {
     });
 }
 
-/* ---------- LAS POSTALES: darles la vuelta ----------
-   Con el botón o pulsando la postal. aria-pressed dice si está girada. */
-document.querySelectorAll(".postal").forEach(function (postal) {
-    const boton = postal.querySelector(".postal-voltear");
-    function voltear() {
-        const volteada = postal.classList.toggle("volteada");
-        boton.setAttribute("aria-pressed", volteada ? "true" : "false");
-    }
-    boton.addEventListener("click", voltear);
-    postal.querySelector(".postal-giro").addEventListener("click", voltear);
+/* ---------- LAS POSTALES: TODAS DEL MISMO TAMAÑO ----------
+   En CSS miden lo mismo que la carta. Si en una pantalla pequeña el texto de alguna
+   no cabe, medimos la más alta y las demás crecen hasta ella. */
+const paradasLista = document.querySelector(".paradas");
+const dorsos = document.querySelectorAll(".postal-dorso");
+
+function igualarPostales() {
+    paradasLista.style.removeProperty("--alto-postal");
+    let alta = 0;
+    dorsos.forEach(function (dorso) {
+        alta = Math.max(alta, dorso.offsetHeight);
+    });
+    paradasLista.style.setProperty("--alto-postal", alta + "px");
+    ScrollTrigger.refresh(); // las paradas cambian de alto: recalculamos dónde empieza cada animación
+}
+
+document.fonts.ready.then(igualarPostales); // cuando ya está la letra de la postal
+window.addEventListener("resize", function () {
+    clearTimeout(igualarPostales.espera);
+    igualarPostales.espera = setTimeout(igualarPostales, 200);
 });
