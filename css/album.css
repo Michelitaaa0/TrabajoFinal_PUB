@@ -25,7 +25,7 @@
     .album-foto,
     .album-cierre { scroll-snap-align: center; }
 
-    /* Con animaciones, en ordenador GSAP mueve la fila: fuera la barra de scroll */
+    /* Con animaciones, GSAP mueve la fila (en móvil y en ordenador): fuera la barra de scroll */
     .anim .album-carril { overflow: clip; }
 
     /* ---------- Cada foto: copia en papel con esquinas de álbum ---------- */
@@ -109,12 +109,4 @@
     }
     .album-rayas li.hecha { background: var(--color-tiza); }
 
-    /* ---------- Móvil (con animaciones): carrusel que se desliza con el dedo ---------- */
-    @media (max-width: 47.99rem) {
-        .anim .album-carril { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-        .anim .album-carril::-webkit-scrollbar { display: none; }
-        /* aquí no se baja: se desliza */
-        .anim .album-aviso-anim { display: none; }
-        .anim .album-aviso-quieto { display: inline; }
-    }
 }
