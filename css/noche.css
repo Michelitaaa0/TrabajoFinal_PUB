@@ -30,8 +30,6 @@
         position: absolute;
         inset: 0;
     }
-    /* Provisional: degradados. Para el cielo real de Londres, desenfocado:
-       background: url(../img/cielo-tarde.webp) center / cover; filter: blur(6px); */
     /* El cielo, pintado como un atardecer sobre tela, en tonos apagados:
        ocre y arena, luego cobre, y la noche en marrón ciruela */
     .cielo-tarde      { background: linear-gradient(#6f4636 0%, #9b6a4e 35%, #bf956c 68%, #d9bf98 100%); }

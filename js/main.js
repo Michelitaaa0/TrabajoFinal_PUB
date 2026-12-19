@@ -21,7 +21,8 @@ let lenis = null;
 
 if (!movimientoReducido) {
     lenis = new Lenis({
-        anchors: { offset: -64 } // enlaces #seccion suaves, con hueco para la cabecera
+        anchors: { offset: -64 }, // enlaces #seccion suaves, con hueco para la cabecera
+        gestureOrientation: "both" // deslizar de lado en el trackpad también avanza (el álbum)
     });
     lenis.on("scroll", ScrollTrigger.update); // Lenis avisa a ScrollTrigger
 

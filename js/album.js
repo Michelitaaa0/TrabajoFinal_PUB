@@ -81,6 +81,9 @@ albumMM.add("(prefers-reduced-motion: no-preference)", function () {
                     }), [1]);
                     return gsap.utils.snap(paradas, valor);
                 },
+                // sin inercia: si no, un gesto rápido (trackpad, barra, Re Pág)
+                // "proyecta" la velocidad y manda la fila al principio o al final
+                inertia: false,
                 duration: { min: 0.2, max: 0.6 },
                 delay: 0.05,
                 ease: "power1.inOut"
