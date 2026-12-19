@@ -126,6 +126,16 @@
             var(--color-papel);
     }
 
+    /* Cartón oscuro, como la tapa de la caja: el inicio y el final (la caja se abre y se cierra) */
+    .carton-caja {
+        background:
+            var(--grano),
+            linear-gradient(rgb(25 4 10 / 0.32), rgb(25 4 10 / 0.32)),        /* un velo oscuro: la textura aclaraba demasiado */
+            url(../img/papel-carton.webp) center top / 1100px auto repeat,   /* textura de cartón, como la caja */
+            radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--color-vino) 80%, var(--color-laton)) 0%, var(--color-vino) 55%, color-mix(in srgb, var(--color-vino) 60%, black) 100%);
+        background-blend-mode: normal, normal, soft-light, normal;
+    }
+
     /* ---------- COMÚN · Saltar al contenido ---------- */
     .saltar {
         position: absolute;
@@ -195,6 +205,7 @@
         letter-spacing: 0.16em;
         text-transform: uppercase;
         white-space: nowrap; /* cada enlace en una sola línea */
+        vertical-align: top; /* sin esto, el icono de "Encargar" lo subía unos píxeles (alineaba por la línea base) */
         color: var(--color-crema);
         transition: color 0.2s;
     }
@@ -262,15 +273,6 @@
     .boton:hover,
     .boton:focus-visible { transform: translateY(-2px); }
 
-    .boton--laton {
-        border: 1px solid var(--color-laton);
-        color: var(--color-tiza);
-    }
-    .boton--laton:hover,
-    .boton--laton:focus-visible {
-        background: var(--color-laton);
-        color: var(--color-vino);
-    }
     .boton--vino {
         background: var(--color-vino);
         color: var(--color-crema);
@@ -290,51 +292,6 @@
         color: var(--color-tinta);
         box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.45);
     }
-    .carta[data-color="rojo"] { color: var(--color-vino); }
-
-    .carta-indice {
-        position: absolute;
-        top: 0.55rem;
-        left: 0.7rem;
-        display: grid;
-        justify-items: center;
-        font-family: var(--font-display);
-        font-size: 1.35rem;
-        font-weight: 600;
-        line-height: 1;
-    }
-    .carta-indice span { font-size: 1rem; }
-    .carta-indice--abajo {
-        top: auto;
-        left: auto;
-        right: 0.7rem;
-        bottom: 0.55rem;
-        rotate: 180deg;
-    }
-
-    /* Hueco de la ilustración (provisional: se cambia por un <img>) */
-    .carta-ilustracion {
-        position: absolute;
-        inset: 2.6rem 1.3rem;
-        display: grid;
-        place-items: end center;
-        padding: 0.5rem;
-        border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
-        border-radius: 0.3rem;
-        background: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, currentColor 6%, transparent) 8px 9px);
-        font-family: var(--font-mano);
-        font-size: 1.1rem;
-        line-height: 1;
-        text-align: center;
-    }
-    .carta-ilustracion img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-
     /* Carta con la ilustración de Pilar (la carta entera es la imagen) */
     .carta--foto {
         padding: 0;
@@ -399,7 +356,7 @@
         border-bottom: 1px solid color-mix(in srgb, var(--color-crema) 25%, transparent);
     }
     .pie-mano {
-        font-family: var(--font-caligrafia);  /* PRUEBA: Locked Whisper Script (la frase no lleva acentos) */
+        font-family: var(--font-caligrafia);  /* Locked Whisper Script (la frase no lleva acentos) */
         font-size: clamp(2.2rem, 8vw, 3.4rem);
         line-height: 1.25;
         color: var(--color-tiza);
