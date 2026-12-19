@@ -45,6 +45,7 @@
     <link rel="stylesheet" href="css/inicio.css">  <!-- Diego -->
     <link rel="stylesheet" href="css/noche.css">   <!-- Michela -->
     <link rel="stylesheet" href="css/final.css">   <!-- Pilar -->
+    <link rel="stylesheet" href="css/album.css">   <!-- Diego · scroll horizontal -->
 
     <!-- 4. model-viewer (ojo: type="module") -->
     <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
@@ -72,6 +73,7 @@
                     <li><a class="menu-enlace" href="#noche">La noche</a></li>
                     <li><a class="menu-enlace" href="#last-orders">Last orders</a></li>
                     <li><a class="menu-enlace" href="#baraja">La baraja</a></li>
+                    <li><a class="menu-enlace" href="#album">El álbum</a></li>
                     <li><a class="menu-enlace menu-encargar" href="#encargar"><svg class="menu-icono" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 5.5h9l-.7 8h-7.6z M5.8 5.5V4.3a2.2 2.2 0 0 1 4.4 0v1.2"/></svg>Encargar</a></li>
                 </ul>
             </nav>
@@ -944,6 +946,105 @@
         </section>
         <!-- ================= FIN LAST ORDERS + LA BARAJA ================= -->
 
+        <!-- ================= 5 · EL ÁLBUM: los pubs de antes (scroll horizontal · Diego) ================= -->
+        <section id="album" class="album text-crema" aria-labelledby="album-titulo">
+            <div class="album-escena relative flex min-h-svh flex-col justify-center overflow-clip py-24">
+                <!-- El carril: en móvil (o sin animaciones) se desliza con el dedo -->
+                <div class="album-carril overflow-x-auto">
+                <div class="album-pista flex w-max items-center gap-10 px-6 py-6 md:gap-16 md:px-16">
+
+                    <!-- Primer panel: el título -->
+                    <header class="album-intro w-[78vw] max-w-md shrink-0 md:w-[30rem]">
+                        <p class="text-xs uppercase tracking-[0.3em] text-tiza">El álbum</p>
+                        <h2 id="album-titulo" class="mt-3 font-display text-4xl uppercase leading-tight md:text-6xl">Los pubs de antes</h2>
+                        <p class="mt-4 text-crema/85">Antes de ser cartas, fueron fotos en blanco y negro. Los mismos pubs, las mismas puertas, hace muchas rondas.</p>
+                        <p class="album-pista-aviso mt-8 font-caligrafia text-4xl text-tiza" aria-hidden="true"><span class="album-aviso-anim">sigue bajando</span><span class="album-aviso-quieto">desliza</span></p>
+                    </header>
+
+                    <!-- Las fotos antiguas, en fila -->
+                    <ol class="album-fotos flex items-center gap-10 md:gap-16">
+                        <li class="album-foto" style="--giro: -3deg">
+                            <figure>
+                                <img src="img/antiguas/prospect-of-whitby.webp" alt="Foto antigua en blanco y negro de The Prospect of Whitby" width="554" height="554" loading="lazy">
+                                <figcaption>The Prospect of Whitby</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: 2deg">
+                            <figure>
+                                <img src="img/antiguas/blue-anchor.webp" alt="Foto antigua en blanco y negro de Blue Anchor" width="888" height="666" loading="lazy">
+                                <figcaption>Blue Anchor</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: -1.5deg">
+                            <figure>
+                                <img src="img/antiguas/devonshire.webp" alt="Foto antigua en blanco y negro de The Devonshire" width="900" height="473" loading="lazy">
+                                <figcaption>The Devonshire</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: 3deg">
+                            <figure>
+                                <img src="img/antiguas/golden-eagle.webp" alt="Foto antigua en blanco y negro de Golden Eagle" width="299" height="433" loading="lazy">
+                                <figcaption>Golden Eagle</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: -2deg">
+                            <figure>
+                                <img src="img/antiguas/kings-head.webp" alt="Foto antigua en blanco y negro de Kings Head" width="463" height="431" loading="lazy">
+                                <figcaption>Kings Head</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: 1.5deg">
+                            <figure>
+                                <img src="img/antiguas/sun-in-splendour.webp" alt="Foto antigua en blanco y negro de Sun in Splendour" width="900" height="519" loading="lazy">
+                                <figcaption>Sun in Splendour</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: -3deg">
+                            <figure>
+                                <img src="img/antiguas/black-friar.webp" alt="Foto antigua en blanco y negro de The Black Friar" width="800" height="600" loading="lazy">
+                                <figcaption>The Black Friar</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: 2.5deg">
+                            <figure>
+                                <img src="img/antiguas/cheshire-cheese.webp" alt="Foto antigua en blanco y negro de Ye Olde Cheshire Cheese" width="350" height="224" loading="lazy">
+                                <figcaption>Ye Olde Cheshire Cheese</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: -1deg">
+                            <figure>
+                                <img src="img/antiguas/coach-and-horses.webp" alt="Foto antigua en blanco y negro de Coach and Horses" width="680" height="900" loading="lazy">
+                                <figcaption>Coach and Horses</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: 2deg">
+                            <figure>
+                                <img src="img/antiguas/churchill-arms.webp" alt="Foto antigua en blanco y negro de The Churchill Arms" width="640" height="480" loading="lazy">
+                                <figcaption>The Churchill Arms</figcaption>
+                            </figure>
+                        </li>
+                        <li class="album-foto" style="--giro: -2.5deg">
+                            <figure>
+                                <img src="img/antiguas/holly-bush.webp" alt="Foto antigua en blanco y negro de The Holly Bush" width="690" height="431" loading="lazy">
+                                <figcaption>The Holly Bush</figcaption>
+                            </figure>
+                        </li>
+                    </ol>
+
+                    <!-- Último panel: el cierre -->
+                    <p class="album-cierre w-[70vw] max-w-sm shrink-0 font-display text-3xl uppercase leading-snug md:w-[24rem] md:text-4xl">Mismas barras, otras rondas.</p>
+                </div>
+                </div>
+
+                <!-- Contador y rayitas: qué foto se está viendo (album.js los actualiza) -->
+                <div class="album-meta" aria-hidden="true">
+                    <p class="font-versalitas text-xl tracking-[0.12em] text-tiza"><span id="album-contador">01</span> / <span id="album-total">11</span></p>
+                    <ol class="album-rayas"></ol>
+                </div>
+            </div>
+        </section>
+        <!-- ================= FIN 5 · EL ÁLBUM (Diego) ================= -->
+
         <!-- ================= 3 · FINAL (rama seccion-final · Pilar) ================= -->
         <section id="final" class="final" aria-labelledby="final-titulo">
             <div class="final-escena flex min-h-svh flex-col items-center justify-center overflow-clip px-5 pt-20 pb-8 text-center md:px-10">
@@ -1052,6 +1153,7 @@
     <script src="js/inicio.js"></script>  <!-- Diego -->
     <script src="js/noche.js"></script>   <!-- Michela -->
     <script src="js/final.js"></script>   <!-- Pilar -->
+    <script src="js/album.js"></script>   <!-- Diego · scroll horizontal -->
     <!-- TEMPORAL: probador de tipografías (abrir la web con ?fuentes). Quitar antes de entregar -->
     <script src="js/fuentes.js"></script>
 </body>
