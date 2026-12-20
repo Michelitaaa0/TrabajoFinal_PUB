@@ -49,7 +49,7 @@
     /* .sonando la pone ScrollTrigger (toggleClass) al entrar en la sección */
     .sonando .campana-ilustracion { animation: balancear 0.9s ease-in-out 3; }
     .sonando .last-titulo [aria-hidden] { animation: caer 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
-    .sonando .last-ding { animation: aparecer 0.6s ease-out 1.4s both; }
+    .sonando .last-ding { animation: ding-aparecer 0.6s ease-out 1.4s both; }
 
     .last-titulo [aria-hidden]:nth-child(1)  { animation-delay: 0.30s; }
     .last-titulo [aria-hidden]:nth-child(2)  { animation-delay: 0.36s; }
@@ -72,7 +72,7 @@
         from { opacity: 0; translate: 0 -1.2em; rotate: -8deg; }
         to   { opacity: 1; translate: 0 0; rotate: 0deg; }
     }
-    @keyframes aparecer {
+    @keyframes ding-aparecer {
         from { opacity: 0; translate: 0 0.5em; }
         to   { opacity: 1; translate: 0 0; }
     }
